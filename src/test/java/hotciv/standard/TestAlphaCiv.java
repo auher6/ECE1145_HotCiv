@@ -45,6 +45,7 @@ public class TestAlphaCiv {
     game = new GameImpl();
   }
 
+<<<<<<< HEAD
 //  // FRS p. 455 states that 'Red is the first player to take a turn'.
 //  @Test
 //  public void shouldBeRedAsStartingPlayer() {
@@ -78,4 +79,121 @@ public class TestAlphaCiv {
 //    // Matchers may be combined, like is-not
 //    assertThat(l.get(0), is(not("Bumse")));
 //  }
+=======
+  // FRS p. 455 states that 'Red is the first player to take a turn'.
+  @Test
+  public void shouldBeRedAsStartingPlayer() {
+    assertThat(game, is(notNullValue()));
+    // TODO: reenable the assert below to get started...
+    // assertThat(game.getPlayerInTurn(), is(Player.RED));
+  }
+
+  /** REMOVE ME. Not a test of HotCiv, just an example of what
+      matchers the hamcrest library has... */
+  @Test
+  public void shouldDefinetelyBeRemoved() {
+    // Matching null and not null values
+    // 'is' require an exact match
+    String s = null;
+    assertThat(s, is(nullValue()));
+    s = "Ok";
+    assertThat(s, is(notNullValue()));
+    assertThat(s, is("Ok"));
+
+    // If you only validate substrings, use containsString
+    assertThat("This is a dummy test", containsString("dummy"));
+
+    // Match contents of Lists
+    List<String> l = new ArrayList<String>();
+    l.add("Bimse");
+    l.add("Bumse");
+    // Note - ordering is ignored when matching using hasItems
+    assertThat(l, hasItems(new String[] {"Bumse","Bimse"}));
+
+    // Matchers may be combined, like is-not
+    assertThat(l.get(0), is(not("Bumse")));
+  }
+
+    // --- World Layout Tests ---
+    @Test
+    public void tileAt_1_0ShouldBeOcean() {
+
+    }
+
+    @Test
+    public void tileAt_0_1ShouldBeHills() {
+
+    }
+
+    @Test
+    public void tileAt_2_2ShouldBeMountains() {
+
+    }
+
+    @Test
+    public void redArcherShouldBeAt_2_0() {
+
+    }
+
+    @Test
+    public void blueLegionShouldBeAt_3_2() {
+
+    }
+
+    @Test
+    public void redSettlerShouldBeAt_4_3() {
+
+    }
+
+    @Test
+    public void attackerAlwaysWinsCombat() {
+
+    }
+
+    @Test
+    public void settlerActionsDoNothing() {
+
+    }
+
+    @Test
+    public void redCityAt_1_1() {
+
+    }
+
+    @Test
+    public void blueCityAt_4_1() {
+
+    }
+
+    @Test
+    public void cityPopulationAlwaysOne() {
+
+    }
+
+    @Test
+    public void citiesProduceSixProductionPerRound() {
+
+    }
+
+    @Test
+    public void cityCanSetProductionAndUnitIsPlacedWhenEnough() {
+
+    }
+
+    @Test
+    public void gameStartsAt4000BC() {
+
+    }
+
+    @Test
+    public void gameAdvances100YearsPerRound() {
+
+    }
+
+    // --- Victory Condition ---
+    @Test
+    public void redWinsAt3000BC() {
+
+    }
+>>>>>>> origin/main
 }
