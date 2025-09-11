@@ -78,4 +78,86 @@ public class TestAlphaCiv {
     // Matchers may be combined, like is-not
     assertThat(l.get(0), is(not("Bumse")));
   }
+
+    // --- World Layout Tests ---
+    @Test
+    public void tileAt_1_0ShouldBeOcean() {
+
+    }
+
+    @Test
+    public void tileAt_0_1ShouldBeHills() {
+
+    }
+
+    @Test
+    public void tileAt_2_2ShouldBeMountains() {
+
+    }
+
+    @Test
+    public void redArcherShouldBeAt_2_0() {
+
+    }
+
+    @Test
+    public void blueLegionShouldBeAt_3_2() {
+
+    }
+
+    @Test
+    public void redSettlerShouldBeAt_4_3() {
+
+    }
+
+    @Test
+    public void attackerAlwaysWinsCombat() {
+
+    }
+
+    @Test
+    public void settlerActionsDoNothing() {
+
+    }
+
+    @Test
+    public void redCityAt_1_1() {
+
+    }
+
+    @Test
+    public void blueCityAt_4_1() {
+
+    }
+
+    @Test
+    public void cityPopulationAlwaysOne() {
+
+    }
+
+    @Test
+    public void citiesProduceSixProductionPerRound() {
+
+    }
+
+    @Test
+    public void cityCanSetProductionAndUnitIsPlacedWhenEnough() {
+
+    }
+
+    @Test
+    public void gameStartsAt4000BC() {
+
+    }
+
+    @Test
+    public void gameAdvances100YearsPerRound() {
+
+    }
+
+    // --- Victory Condition ---
+    @Test
+    public void redWinsAt3000BC() {
+
+    }
 }
