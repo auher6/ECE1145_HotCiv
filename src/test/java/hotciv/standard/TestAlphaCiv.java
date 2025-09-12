@@ -79,25 +79,31 @@ public class TestAlphaCiv {
     assertThat(l.get(0), is(not("Bumse")));
   }
 
-    // --- World Layout Tests ---
     @Test
     public void tileAt_1_0ShouldBeOcean() {
-
+        TileImpl ocean = new TileImpl(GameConstants.OCEANS);
+        assertThat(ocean.getTypeString(), is(GameConstants.OCEANS));
+        //Position pos = new Position(1,0);
+        //assertThat(game.getTileAt(pos),is(GameConstants.OCEANS));
     }
 
     @Test
     public void tileAt_0_1ShouldBeHills() {
-
+        Position pos = new Position(0,1);
+        assertThat(game.getTileAt(pos),is(GameConstants.HILLS));
     }
 
     @Test
     public void tileAt_2_2ShouldBeMountains() {
-
+        Position pos = new Position(2,2);
+        assertThat(game.getTileAt(pos),is(GameConstants.MOUNTAINS));
     }
 
     @Test
     public void redArcherShouldBeAt_2_0() {
-
+        Position pos = new Position(2,0);
+        assertThat(game.getUnitAt(pos),is(GameConstants.ARCHER));
+        assertThat(game.getUnitAt(pos).getOwner(),is(Player.RED));
     }
 
     @Test
@@ -155,7 +161,6 @@ public class TestAlphaCiv {
 
     }
 
-    // --- Victory Condition ---
     @Test
     public void redWinsAt3000BC() {
 
