@@ -49,13 +49,16 @@ public class GameImpl implements Game {
       int k = 0;
       for (int i = 0; i < 16; i++) {
           for (int j = 0; j < 16; j++) {
-              // cycle through 0–4
-              if (k < 4)
-                  k++;
+
+              if (i == 0 && j == 1)
+                  board[i][j] = new TileImpl(GameConstants.HILLS);
+              else if (i == 1 && j == 0)
+                  board[i][j] = new TileImpl(GameConstants.OCEANS);
+              else if (i == 2 && j == 2)
+                  board[i][j] = new TileImpl(GameConstants.MOUNTAINS);
               else
-                  k = 0;
-              // assign a new TileImpl with the type
-              board[i][j] = new TileImpl(tileType[k]);
+              board[i][j] = new TileImpl(GameConstants.PLAINS);
+
           }
       }
   }
