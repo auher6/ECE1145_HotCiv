@@ -34,6 +34,31 @@ public class GameImpl implements Game {
     private Player playerInTurn = Player.RED;
     private int age = -4000;
 
+    // Board construction variables
+    private Tile[][] board = new Tile[16][16];
+    private final String[] tileType = {
+            GameConstants.PLAINS,
+            GameConstants.OCEANS,
+            GameConstants.FOREST,
+            GameConstants.HILLS,
+            GameConstants.MOUNTAINS
+    };
+
+  public void constructBoard(){
+      // Board Constructor
+      int k = 0;
+      for (int i = 0; i < 16; i++) {
+          for (int j = 0; j < 16; j++) {
+              // cycle through 0–4
+              if (k < 4)
+                  k++;
+              else
+                  k = 0;
+              // assign a new TileImpl with the type
+              board[i][j] = new TileImpl(tileType[k]);
+          }
+      }
+  }
   public Tile getTileAt( Position p ) { return null; }
   public Unit getUnitAt( Position p ) { return null; }
   public City getCityAt( Position p ) { return null; }
@@ -45,9 +70,7 @@ public class GameImpl implements Game {
           return null;
   }
   public int getAge() { return age; }
-  public boolean moveUnit( Position from, Position to ) {
-    return false;
-  }
+  public boolean moveUnit( Position from, Position to ) {return false;}
   public void endOfTurn() {
       if(playerInTurn == Player.RED)
           playerInTurn = Player.BLUE;
@@ -56,7 +79,7 @@ public class GameImpl implements Game {
           playerInTurn = Player.RED;
       }
   }
-  public void changeWorkForceFocusInCityAt( Position p, String balance ) {}
-  public void changeProductionInCityAt( Position p, String unitType ) {}
+  public void changeWorkForceFocusInCityAt( Position p, String balance ) {getCityAt(p).setWorkforceFocus(balance);}
+  public void changeProductionInCityAt( Position p, String unitType ) {getCityAt(p).setProduction(unitType);}
   public void performUnitActionAt( Position p ) {}
 }

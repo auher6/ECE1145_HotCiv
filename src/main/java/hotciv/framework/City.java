@@ -56,10 +56,22 @@ public interface City {
    */
   public String getProduction();
 
+  /** change the work force's focus in this city.
+   * @param balance of workfoce focus to change to
+   * @return void
+   */
+  public void setProduction(String unitType);
+
   /** return the work force's focus in this city.
    * @return a string type defining the focus, see GameConstants
    * for valid return values.
    */
   public String getWorkforceFocus();
+
+  /** change the work force's focus in this city.
+   * @param balance of workfoce focus to change to
+   * @return void
+   */
+  public void setWorkforceFocus(String balance);
 
 }

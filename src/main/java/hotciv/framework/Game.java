@@ -30,7 +30,10 @@ package hotciv.framework;
 
 public interface Game {
   // === Accessor methods ===================================
-  
+  /** construct the board
+   *
+   */
+  public void constructBoard();
   /** return a specific tile.
    * Precondition: Position p is a valid position in the world.
    * @param p the position in the world that must be returned.

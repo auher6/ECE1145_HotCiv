@@ -14,20 +14,18 @@ public class CityImpl implements City{
     public Player getOwner() {
         return owner;
     }
-
     public int getSize() {
         return size;
     }
-
     public int getTreasury() {
         return treasury;
     }
-
     public String getProduction() {
         return production;
     }
-
+    public void setProduction(String unitType){production = unitType;}
     public String getWorkforceFocus() {
         return workForceFocus;
     }
+    public void setWorkforceFocus(String balance){workForceFocus = balance;}
 }

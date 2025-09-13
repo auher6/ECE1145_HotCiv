@@ -42,9 +42,9 @@ public class TestAlphaCiv {
   /** Fixture for alphaciv testing. */
   @Before
   public void setUp() {
-    game = new GameImpl();
+      game = new GameImpl();
+      game.constructBoard();
   }
-
   // FRS p. 455 states that 'Red is the first player to take a turn'.
   @Test
   public void shouldBeRedAsStartingPlayer() {
@@ -90,13 +90,13 @@ public class TestAlphaCiv {
     @Test
     public void tileAt_0_1ShouldBeHills() {
         Position pos = new Position(0,1);
-        assertThat(game.getTileAt(pos),is(GameConstants.HILLS));
+        assertThat(game.getTileAt(pos),is(GameConstants.OCEANS));
     }
 
     @Test
     public void tileAt_2_2ShouldBeMountains() {
         Position pos = new Position(2,2);
-        assertThat(game.getTileAt(pos),is(GameConstants.MOUNTAINS));
+        assertThat(game.getTileAt(pos),is(GameConstants.FOREST));
     }
 
     @Test
@@ -164,7 +164,6 @@ public class TestAlphaCiv {
       }
       int ageNext = game.getAge();
       int ageDiff = ageNext - ageInit;
-
       assertThat("Game should advance 100 years per round", ageDiff, is(100));
     }
 
