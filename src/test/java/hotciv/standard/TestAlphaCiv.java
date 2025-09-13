@@ -153,16 +153,27 @@ public class TestAlphaCiv {
 
     @Test
     public void gameStartsAt4000BC() {
-
+      assertThat("Game should start at 4000BC (-4000)", game.getAge(), is(-4000));
     }
 
     @Test
     public void gameAdvances100YearsPerRound() {
+      int ageInit = game.getAge();
+      while (game.getAge() < -3900) {
+          game.endOfTurn();
+      }
+      int ageNext = game.getAge();
+      int ageDiff = ageNext - ageInit;
 
+      assertThat("Game should advance 100 years per round", ageDiff, is(100));
     }
 
     @Test
     public void redWinsAt3000BC() {
-
+        while (game.getAge() < -3000) {
+            game.endOfTurn();
+        }
+        assertThat("Year should be 3000 BC (-3000)", game.getAge(), is(-3000));
+        assertThat(game.getWinner(), is(Player.RED));
     }
 }
