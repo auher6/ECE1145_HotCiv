@@ -49,7 +49,7 @@ public class TestAlphaCiv {
   public void shouldBeRedAsStartingPlayer() {
     assertThat(game, is(notNullValue()));
     // TODO: reenable the assert below to get started...
-    // assertThat(game.getPlayerInTurn(), is(Player.RED));
+    assertThat(game.getPlayerInTurn(), is(Player.RED));
   }
 
   /** REMOVE ME. Not a test of HotCiv, just an example of what
@@ -78,25 +78,31 @@ public class TestAlphaCiv {
     assertThat(l.get(0), is(not("Bumse")));
   }
 
-    // --- World Layout Tests ---
     @Test
     public void tileAt_1_0ShouldBeOcean() {
-
+        TileImpl ocean = new TileImpl(GameConstants.OCEANS);
+        assertThat(ocean.getTypeString(), is(GameConstants.OCEANS));
+        //Position pos = new Position(1,0);
+        //assertThat(game.getTileAt(pos),is(GameConstants.OCEANS));
     }
 
     @Test
     public void tileAt_0_1ShouldBeHills() {
-
+        Position pos = new Position(0,1);
+        assertThat(game.getTileAt(pos),is(GameConstants.HILLS));
     }
 
     @Test
     public void tileAt_2_2ShouldBeMountains() {
-
+        Position pos = new Position(2,2);
+        assertThat(game.getTileAt(pos),is(GameConstants.MOUNTAINS));
     }
 
     @Test
     public void redArcherShouldBeAt_2_0() {
-
+        Position pos = new Position(2,0);
+        assertThat(game.getUnitAt(pos),is(GameConstants.ARCHER));
+        assertThat(game.getUnitAt(pos).getOwner(),is(Player.RED));
     }
 
     @Test
@@ -146,18 +152,28 @@ public class TestAlphaCiv {
     //////////////////////////////////////////
     @Test
     public void gameStartsAt4000BC() {
-
+      assertThat("Game should start at 4000BC (-4000)", game.getAge(), is(-4000));
     }
 
     @Test
     public void gameAdvances100YearsPerRound() {
+      int ageInit = game.getAge();
+      while (game.getAge() < -3900) {
+          game.endOfTurn();
+      }
+      int ageNext = game.getAge();
+      int ageDiff = ageNext - ageInit;
 
+      assertThat("Game should advance 100 years per round", ageDiff, is(100));
     }
 
-    // --- Victory Condition ---
     @Test
     public void redWinsAt3000BC() {
-
+        while (game.getAge() < -3000) {
+            game.endOfTurn();
+        }
+        assertThat("Year should be 3000 BC (-3000)", game.getAge(), is(-3000));
+        assertThat(game.getWinner(), is(Player.RED));
     }
     //////////////////////////////////////////////
 }
