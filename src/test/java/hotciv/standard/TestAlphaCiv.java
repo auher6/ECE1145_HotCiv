@@ -102,8 +102,8 @@ public class TestAlphaCiv {
     @Test
     public void redArcherShouldBeAt_2_0() {
         Position pos = new Position(2,0);
-        assertThat(game.getUnitAt(pos),is(GameConstants.ARCHER));
-        assertThat(game.getUnitAt(pos).getOwner(),is(Player.RED));
+        assertThat(game.getUnitAt(pos), is(GameConstants.ARCHER));
+        assertThat(game.getUnitAt(pos).getOwner(), is(Player.RED));
     }
 
     @Test
