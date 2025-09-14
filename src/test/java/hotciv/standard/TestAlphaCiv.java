@@ -81,23 +81,31 @@ public class TestAlphaCiv {
 
     @Test
     public void tileAt_1_0ShouldBeOcean() {
-        TileImpl ocean = new TileImpl(GameConstants.OCEANS);
-        assertThat(ocean.getTypeString(), is(GameConstants.OCEANS));
-        //Position pos = new Position(1,0);
-        //assertThat(game.getTileAt(pos),is(GameConstants.OCEANS));
+        Position pos = new Position(1,0);
+        assertThat(game.getTileAt(pos).getTypeString(),is(GameConstants.OCEANS));
     }
 
     @Test
     public void tileAt_0_1ShouldBeHills() {
         Position pos = new Position(0,1);
-        assertThat(game.getTileAt(pos),is(GameConstants.OCEANS));
+        assertThat(game.getTileAt(pos).getTypeString(),is(GameConstants.HILLS));
     }
 
     @Test
     public void tileAt_2_2ShouldBeMountains() {
         Position pos = new Position(2,2);
-        assertThat(game.getTileAt(pos),is(GameConstants.FOREST));
+        assertThat(game.getTileAt(pos).getTypeString(),is(GameConstants.MOUNTAINS));
     }
+
+    @Test
+    public void otherTilesShouldBePlains(){
+      Position pos = new Position(5,5);
+      assertThat(game.getTileAt(pos).getTypeString(), is((GameConstants.PLAINS)));
+      pos = new Position(15,15);
+      assertThat(game.getTileAt(pos).getTypeString(), is((GameConstants.PLAINS)));
+    }
+
+
 
     @Test
     public void redArcherShouldBeAt_2_0() {
@@ -118,41 +126,6 @@ public class TestAlphaCiv {
         Position pos = new Position(4,3);
         assertThat(game.getUnitAt(pos).getTypeString(), is(GameConstants.SETTLER));
         assertThat(game.getUnitAt(pos).getOwner(), is(Player.RED));
-    }
-
-    @Test
-    public void attackerAlwaysWinsCombat() {
-
-    }
-
-    @Test
-    public void settlerActionsDoNothing() {
-
-    }
-
-    @Test
-    public void redCityAt_1_1() {
-
-    }
-
-    @Test
-    public void blueCityAt_4_1() {
-
-    }
-
-    @Test
-    public void cityPopulationAlwaysOne() {
-
-    }
-
-    @Test
-    public void citiesProduceSixProductionPerRound() {
-
-    }
-
-    @Test
-    public void cityCanSetProductionAndUnitIsPlacedWhenEnough() {
-
     }
 
     @Test

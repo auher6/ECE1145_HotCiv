@@ -68,7 +68,8 @@ public class GameImpl implements Game {
       Unit redSettler = new UnitImpl(GameConstants.SETTLER, Player.RED);
       unitMap.put(new Position(4, 3), redSettler);
   }
-  public Tile getTileAt( Position p ) { return null; }
+  public Tile getTileAt( Position p ) {
+      return board[p.getRow()][p.getColumn()]; }
   public Unit getUnitAt( Position p ) {
       return unitMap.get(p); }
 
