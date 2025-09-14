@@ -1,4 +1,6 @@
 package hotciv.standard;
+import java.util.HashMap;
+import java.util.Map;
 
 import hotciv.framework.*;
 
@@ -34,18 +36,12 @@ public class GameImpl implements Game {
     private Player playerInTurn = Player.RED;
     private int age = -4000;
 
-    // Board construction variables
+    // Maps/Matrices
     private Tile[][] board = new Tile[16][16];
-    private final String[] tileType = {
-            GameConstants.PLAINS,
-            GameConstants.OCEANS,
-            GameConstants.FOREST,
-            GameConstants.HILLS,
-            GameConstants.MOUNTAINS
-    };
+    private Map<Position, Unit> unitMap = new HashMap<>();
 
   public void constructBoard(){
-      // Board Constructor
+      // AlphaCiv board setup
       int k = 0;
       for (int i = 0; i < 16; i++) {
           for (int j = 0; j < 16; j++) {
@@ -61,9 +57,21 @@ public class GameImpl implements Game {
 
           }
       }
+
+      // adding alphaCiv Units
+      Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+      unitMap.put(new Position(2, 0), redArcher);
+
+      Unit blueLegion = new UnitImpl(GameConstants.LEGION, Player.BLUE);
+      unitMap.put(new Position(3, 2), blueLegion);
+
+      Unit redSettler = new UnitImpl(GameConstants.SETTLER, Player.RED);
+      unitMap.put(new Position(4, 3), redSettler);
   }
   public Tile getTileAt( Position p ) { return null; }
-  public Unit getUnitAt( Position p ) { return null; }
+  public Unit getUnitAt( Position p ) {
+      return unitMap.get(p); }
+
   public City getCityAt( Position p ) { return null; }
   public Player getPlayerInTurn() { return playerInTurn; }
   public Player getWinner() {

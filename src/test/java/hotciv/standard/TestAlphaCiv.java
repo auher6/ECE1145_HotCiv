@@ -102,18 +102,22 @@ public class TestAlphaCiv {
     @Test
     public void redArcherShouldBeAt_2_0() {
         Position pos = new Position(2,0);
-        assertThat(game.getUnitAt(pos), is(GameConstants.ARCHER));
+        assertThat(game.getUnitAt(pos).getTypeString(), is(GameConstants.ARCHER));
         assertThat(game.getUnitAt(pos).getOwner(), is(Player.RED));
     }
 
     @Test
     public void blueLegionShouldBeAt_3_2() {
-
+        Position pos = new Position(3,2);
+        assertThat(game.getUnitAt(pos).getTypeString(), is(GameConstants.LEGION));
+        assertThat(game.getUnitAt(pos).getOwner(), is(Player.BLUE));
     }
 
     @Test
     public void redSettlerShouldBeAt_4_3() {
-
+        Position pos = new Position(4,3);
+        assertThat(game.getUnitAt(pos).getTypeString(), is(GameConstants.SETTLER));
+        assertThat(game.getUnitAt(pos).getOwner(), is(Player.RED));
     }
 
     @Test
