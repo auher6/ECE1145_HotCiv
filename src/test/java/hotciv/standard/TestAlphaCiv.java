@@ -176,7 +176,7 @@ public class TestAlphaCiv {
     @Test
     public void cityPopulationAlwaysOne(){
         Position pos = new Position(1, 1);
-        assertThat((game.getCityAt(pos).getSize() == 1);
+        assertThat((game.getCityAt(pos)).getSize(), is(1));
     }
 
     @Test
