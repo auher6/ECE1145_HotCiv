@@ -175,12 +175,18 @@ public class TestAlphaCiv {
 
     @Test
     public void cityPopulationAlwaysOne(){
-
+        assertThat((game.getCityAt()).getSize() == 1);
     }
 
     @Test
     public void citiesProduceSixProductionPerRound(){
-
+        int treasuryInit = (game.getCityAt()).getTreasury();
+        while (game.getAge() < -3900) {
+            game.endOfTurn();
+        }
+        int treasuryNext = (game.getCityAt()).getTreasury();
+        int treasuryDiff = treasuryNext - treasuryNext;
+        assertThat(treasuryDiff, is(6));
     }
 
     @Test
