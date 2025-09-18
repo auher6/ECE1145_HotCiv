@@ -185,7 +185,7 @@ public class TestAlphaCiv {
             game.endOfTurn();
         }
         int treasuryNext = (game.getCityAt()).getTreasury();
-        int treasuryDiff = treasuryNext - treasuryNext;
+        int treasuryDiff = treasuryNext - treasuryInit;
         assertThat(treasuryDiff, is(6));
     }
 
