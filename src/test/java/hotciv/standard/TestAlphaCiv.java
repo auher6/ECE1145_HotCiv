@@ -175,22 +175,34 @@ public class TestAlphaCiv {
 
     @Test
     public void cityPopulationAlwaysOne(){
-        assertThat((game.getCityAt()).getSize() == 1);
+        Position pos = new Position(1, 1);
+        assertThat((game.getCityAt(pos).getSize() == 1);
     }
 
     @Test
     public void citiesProduceSixProductionPerRound(){
-        int treasuryInit = (game.getCityAt()).getTreasury();
+        Position pos = new Position(1, 1);
+        int treasuryInit = (game.getCityAt(pos)).getTreasury();
         while (game.getAge() < -3900) {
             game.endOfTurn();
         }
-        int treasuryNext = (game.getCityAt()).getTreasury();
+        int treasuryNext = (game.getCityAt(pos)).getTreasury();
         int treasuryDiff = treasuryNext - treasuryInit;
         assertThat(treasuryDiff, is(6));
     }
 
     @Test
     public void cityCanSetProductionAndUnitIsPlacedWhenEnough(){
+        Position pos = new Position(1, 1);
+        while (game.getAge() < -3900) {
+            game.endOfTurn();
+        }
+        (game.getCityAt(pos)).setProduction("Settler");
 
+        while (game.getAge() < -3800) {
+            game.endOfTurn();
+        }
+
+        assertThat(game.getUnitAt(pos), is("Settler"));
     }
 }
