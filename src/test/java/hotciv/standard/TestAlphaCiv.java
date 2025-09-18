@@ -152,4 +152,39 @@ public class TestAlphaCiv {
         assertThat("Year should be 3000 BC (-3000)", game.getAge(), is(-3000));
         assertThat(game.getWinner(), is(Player.RED));
     }
+
+    @Test
+    public void attackerAlwaysWinsCombat() {
+
+    }
+
+    @Test
+    public void settlerActionsDoNothing() {
+
+    }
+
+    @Test
+    public void redCityAt_1_1() {
+        assertThat(game.getCityAt(new Position(1,1)).getOwner(), is(Player.RED));
+    }
+
+    @Test
+    public void blueCityAt_4_1() {
+        assertThat(game.getCityAt(new Position(4,1)).getOwner(), is(Player.BLUE));
+    }
+
+    @Test
+    public void cityPopulationAlwaysOne() {
+
+    }
+
+    @Test
+    public void citiesProduceSixProductionPerRound() {
+
+    }
+
+    @Test
+    public void cityCanSetProductionAndUnitIsPlacedWhenEnough() {
+
+    }
 }

@@ -11,6 +11,10 @@ public class CityImpl implements City{
     private String production;
     private String workForceFocus;
 
+    public CityImpl(Player owns)
+    {
+       owner = owns;
+    }
     public Player getOwner() {
         return owner;
     }

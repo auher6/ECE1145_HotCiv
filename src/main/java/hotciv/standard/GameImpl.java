@@ -39,6 +39,7 @@ public class GameImpl implements Game {
     // Maps/Matrices
     private Tile[][] board = new Tile[16][16];
     private Map<Position, Unit> unitMap = new HashMap<>();
+    private Map<Position, City> cityMap = new HashMap<>();
 
   public void constructBoard(){
       // AlphaCiv board setup
@@ -67,13 +68,20 @@ public class GameImpl implements Game {
 
       Unit redSettler = new UnitImpl(GameConstants.SETTLER, Player.RED);
       unitMap.put(new Position(4, 3), redSettler);
+
+      City blueCity = new CityImpl(Player.BLUE);
+      cityMap.put(new Position(4,1),blueCity);
+
+      City redCity =  new CityImpl(Player.RED);
+      cityMap.put(new Position(1,1), redCity);
   }
   public Tile getTileAt( Position p ) {
       return board[p.getRow()][p.getColumn()]; }
   public Unit getUnitAt( Position p ) {
       return unitMap.get(p); }
 
-  public City getCityAt( Position p ) { return null; }
+  public City getCityAt( Position p ) {
+      return cityMap.get(p); }
   public Player getPlayerInTurn() { return playerInTurn; }
   public Player getWinner() {
       if(age >= -3000)
