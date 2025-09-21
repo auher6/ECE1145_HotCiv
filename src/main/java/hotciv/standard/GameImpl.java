@@ -39,6 +39,7 @@ public class GameImpl implements Game {
     // Maps/Matrices
     private Tile[][] board = new Tile[16][16];
     private Map<Position, Unit> unitMap = new HashMap<>();
+    private Map<Position, City> cityMap = new HashMap<>();
 
   public void constructBoard(){
       // AlphaCiv board setup
@@ -67,13 +68,20 @@ public class GameImpl implements Game {
 
       Unit redSettler = new UnitImpl(GameConstants.SETTLER, Player.RED);
       unitMap.put(new Position(4, 3), redSettler);
+
+      City blueCity = new CityImpl(Player.BLUE);
+      cityMap.put(new Position(4,1),blueCity);
+
+      City redCity =  new CityImpl(Player.RED);
+      cityMap.put(new Position(1,1), redCity);
   }
   public Tile getTileAt( Position p ) {
       return board[p.getRow()][p.getColumn()]; }
   public Unit getUnitAt( Position p ) {
       return unitMap.get(p); }
 
-  public City getCityAt( Position p ) { return null; }
+  public City getCityAt( Position p ) {
+      return cityMap.get(p); }
   public Player getPlayerInTurn() { return playerInTurn; }
   public Player getWinner() {
       if(age >= -3000)
@@ -89,6 +97,33 @@ public class GameImpl implements Game {
       else if(playerInTurn == Player.BLUE) {
           age += 100;
           playerInTurn = Player.RED;
+
+          for (Map.Entry<Position, City> e : cityMap.entrySet()) {
+              Position pos = e.getKey();
+              City city    = e.getValue();
+
+              // +6 production (treasury) each round
+              city.setTreasury(city.getTreasury() + 6);
+
+              String prod = city.getProduction();
+              int treasury = city.getTreasury();
+
+              // only spawn if the city tile is free (AlphaCiv often does this)
+              boolean tileFree = (unitMap.get(pos) == null);
+
+              if ("archer".equals(prod) && treasury >= 10 && tileFree) {
+                  city.setTreasury(treasury - 10);
+                  unitMap.put(pos, new UnitImpl(GameConstants.ARCHER, city.getOwner()));
+              }
+              else if ("legion".equals(prod) && treasury >= 15 && tileFree) {
+                  city.setTreasury(treasury - 15);
+                  unitMap.put(pos, new UnitImpl(GameConstants.LEGION, city.getOwner()));
+              }
+              else if ("settler".equals(prod) && treasury >= 30 && tileFree) {
+                  city.setTreasury(treasury - 30);
+                  unitMap.put(pos, new UnitImpl(GameConstants.SETTLER, city.getOwner()));
+              }
+          }
       }
   }
   public void changeWorkForceFocusInCityAt( Position p, String balance ) {getCityAt(p).setWorkforceFocus(balance);}

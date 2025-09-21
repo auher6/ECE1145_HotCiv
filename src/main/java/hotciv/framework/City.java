@@ -50,6 +50,15 @@ public interface City {
    */
   public int getTreasury();
 
+  /** set the value of treasury, i.e. the
+   * number of 'money'/production in the
+   * city's treasury which can be used to
+   * produce a unit in this city
+   * @param balance, value of treasury
+   * @return void
+   */
+  public void setTreasury(int balance);
+
   /** return the type of unit this city is currently producing.
    * @return a string type defining the unit under production,
    * see GameConstants for valid values.

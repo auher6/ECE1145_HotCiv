@@ -6,11 +6,15 @@ public class CityImpl implements City{
 
     //Private variables
     private Player owner;
-    private int size;
+    private int size = 1;
     private int treasury;
     private String production;
     private String workForceFocus;
 
+    public CityImpl(Player owns)
+    {
+       owner = owns;
+    }
     public Player getOwner() {
         return owner;
     }
@@ -20,6 +24,7 @@ public class CityImpl implements City{
     public int getTreasury() {
         return treasury;
     }
+    public void setTreasury(int balance){treasury = balance;}
     public String getProduction() {
         return production;
     }

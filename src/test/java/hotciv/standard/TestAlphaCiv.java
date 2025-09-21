@@ -197,12 +197,12 @@ public class TestAlphaCiv {
         while (game.getAge() < -3900) {
             game.endOfTurn();
         }
-        (game.getCityAt(pos)).setProduction("Settler");
+        (game.getCityAt(pos)).setProduction(GameConstants.SETTLER);
 
-        while (game.getAge() < -3800) {
+        while (game.getAge() < -3100) {
             game.endOfTurn();
         }
 
-        assertThat(game.getUnitAt(pos), is("Settler"));
+        assertThat(game.getUnitAt(pos).getTypeString(), is(GameConstants.SETTLER));
     }
 }
