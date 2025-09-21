@@ -154,23 +154,23 @@ public class TestAlphaCiv {
     }
 
     @Test
-    public void attackerAlwaysWinsCombat(){
+    public void attackerAlwaysWinsCombat() {
 
     }
 
     @Test
-    public void settlerActionsDoNothing(){
+    public void settlerActionsDoNothing() {
 
     }
 
     @Test
-    public void redCityAt_1_1(){
-
+    public void redCityAt_1_1() {
+        assertThat(game.getCityAt(new Position(1,1)).getOwner(), is(Player.RED));
     }
 
     @Test
-    public void blueCityAt_4_1(){
-
+    public void blueCityAt_4_1() {
+        assertThat(game.getCityAt(new Position(4,1)).getOwner(), is(Player.BLUE));
     }
 
     @Test
