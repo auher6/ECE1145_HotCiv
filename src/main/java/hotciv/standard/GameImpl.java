@@ -94,7 +94,11 @@ public class GameImpl implements Game {
           return null;
   }
   public int getAge() { return age; }
-  public boolean moveUnit( Position from, Position to ) {return false;}
+    public boolean moveUnit(Position from, Position to) {
+        Unit moving_unit =  getUnitAt(from);
+        unitMap.put(to, moving_unit);
+        return true;
+    }
   public void endOfTurn() {
       if(playerInTurn == Player.RED)
           playerInTurn = Player.BLUE;

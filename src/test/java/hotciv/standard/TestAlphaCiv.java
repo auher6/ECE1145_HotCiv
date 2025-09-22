@@ -161,6 +161,7 @@ public class TestAlphaCiv {
         ((GameImpl)game).placeUnitAt(new Position(6, 6), blueSettler);
         ((GameImpl)game).placeUnitAt(new Position(6, 7), redLegion);
 
+        assertThat("Unit is Red Legion", game.getUnitAt(new Position(6, 7)), is(redLegion));
         game.moveUnit(new Position(6, 6), new Position(6, 7));
         assertThat("Should be attacking unit (blue settler)", game.getUnitAt(new Position(6, 7)), is(blueSettler));
 
