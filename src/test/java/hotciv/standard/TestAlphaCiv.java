@@ -43,7 +43,7 @@ public class TestAlphaCiv {
   @Before
   public void setUp() {
       game = new GameImpl();
-      game.constructBoard();
+      ((GameImpl)game).constructBoard();
   }
   // FRS p. 455 states that 'Red is the first player to take a turn'.
   @Test
@@ -209,7 +209,7 @@ public class TestAlphaCiv {
         while (game.getAge() < -3900) {
             game.endOfTurn();
         }
-        (game.getCityAt(pos)).setProduction(GameConstants.SETTLER);
+        ((CityImpl)(game.getCityAt(pos))).setProduction(GameConstants.SETTLER);
 
         while (game.getAge() < -3100) {
             game.endOfTurn();

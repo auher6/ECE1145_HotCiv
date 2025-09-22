@@ -31,56 +31,44 @@ Responsibilities:
 
 */
 public interface City {
-  /** return the owner of this city.
-   * @return the player that controls this city.
-   */
-  public Player getOwner();
-  
-  /** return the size of the population.
-   * @return population size.
-   */
-  public int getSize();
+    /**
+     * return the owner of this city.
+     *
+     * @return the player that controls this city.
+     */
+    public Player getOwner();
 
-  /** return the treasury, i.e. the
-   * number of 'money'/production in the
-   * city's treasury which can be used to
-   * produce a unit in this city
-   * @return an integer, the amount of production
-   * in the city treasury
-   */
-  public int getTreasury();
+    /**
+     * return the size of the population.
+     *
+     * @return population size.
+     */
+    public int getSize();
 
-  /** set the value of treasury, i.e. the
-   * number of 'money'/production in the
-   * city's treasury which can be used to
-   * produce a unit in this city
-   * @param balance, value of treasury
-   * @return void
-   */
-  public void setTreasury(int balance);
+    /**
+     * return the treasury, i.e. the
+     * number of 'money'/production in the
+     * city's treasury which can be used to
+     * produce a unit in this city
+     *
+     * @return an integer, the amount of production
+     * in the city treasury
+     */
+    public int getTreasury();
 
-  /** return the type of unit this city is currently producing.
-   * @return a string type defining the unit under production,
-   * see GameConstants for valid values.
-   */
-  public String getProduction();
+    /**
+     * return the type of unit this city is currently producing.
+     *
+     * @return a string type defining the unit under production,
+     * see GameConstants for valid values.
+     */
+    public String getProduction();
 
-  /** change the work force's focus in this city.
-   * @param balance of workfoce focus to change to
-   * @return void
-   */
-  public void setProduction(String unitType);
-
-  /** return the work force's focus in this city.
-   * @return a string type defining the focus, see GameConstants
-   * for valid return values.
-   */
-  public String getWorkforceFocus();
-
-  /** change the work force's focus in this city.
-   * @param balance of workfoce focus to change to
-   * @return void
-   */
-  public void setWorkforceFocus(String balance);
-
+    /**
+     * return the work force's focus in this city.
+     *
+     * @return a string type defining the focus, see GameConstants
+     * for valid return values.
+     */
+    public String getWorkforceFocus();
 }

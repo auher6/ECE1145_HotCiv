@@ -111,7 +111,7 @@ public class GameImpl implements Game {
               City city    = e.getValue();
 
               // +6 production (treasury) each round
-              city.setTreasury(city.getTreasury() + 6);
+              ((CityImpl)city).setTreasury(city.getTreasury() + 6);
 
               String prod = city.getProduction();
               int treasury = city.getTreasury();
@@ -120,22 +120,22 @@ public class GameImpl implements Game {
               boolean tileFree = (unitMap.get(pos) == null);
 
               if ("archer".equals(prod) && treasury >= 10 && tileFree) {
-                  city.setTreasury(treasury - 10);
+                  ((CityImpl)city).setTreasury(treasury - 10);
                   unitMap.put(pos, new UnitImpl(GameConstants.ARCHER, city.getOwner()));
               }
               else if ("legion".equals(prod) && treasury >= 15 && tileFree) {
-                  city.setTreasury(treasury - 15);
+                  ((CityImpl)city).setTreasury(treasury - 15);
                   unitMap.put(pos, new UnitImpl(GameConstants.LEGION, city.getOwner()));
               }
               else if ("settler".equals(prod) && treasury >= 30 && tileFree) {
-                  city.setTreasury(treasury - 30);
+                  ((CityImpl)city).setTreasury(treasury - 30);
                   unitMap.put(pos, new UnitImpl(GameConstants.SETTLER, city.getOwner()));
               }
           }
       }
   }
-  public void changeWorkForceFocusInCityAt( Position p, String balance ) {getCityAt(p).setWorkforceFocus(balance);}
-  public void changeProductionInCityAt( Position p, String unitType ) {getCityAt(p).setProduction(unitType);}
+  public void changeWorkForceFocusInCityAt( Position p, String balance ) {((CityImpl)getCityAt(p)).setWorkforceFocus(balance);}
+  public void changeProductionInCityAt( Position p, String unitType ) {((CityImpl)getCityAt(p)).setProduction(unitType);}
   public void performUnitActionAt( Position p ) {}
 
   public void placeUnitAt(Position p, Unit n) {
