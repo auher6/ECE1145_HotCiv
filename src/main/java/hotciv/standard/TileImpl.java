@@ -17,7 +17,7 @@ public class TileImpl implements Tile {
         terrainType = type;
     }
 
-    //Constructor with String in it
+    //Constructor with String of type in it
     public TileImpl(String type){
         terrainType = type;
     }

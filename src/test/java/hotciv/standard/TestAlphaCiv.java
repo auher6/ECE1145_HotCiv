@@ -78,25 +78,28 @@ public class TestAlphaCiv {
     // Matchers may be combined, like is-not
     assertThat(l.get(0), is(not("Bumse")));
   }
-
+    //Tile at (1,0) must be of type ocean
     @Test
     public void tileAt_1_0ShouldBeOcean() {
         Position pos = new Position(1,0);
         assertThat(game.getTileAt(pos).getTypeString(),is(GameConstants.OCEANS));
     }
 
+    //Tile at (0,1) must be of type hills
     @Test
     public void tileAt_0_1ShouldBeHills() {
         Position pos = new Position(0,1);
         assertThat(game.getTileAt(pos).getTypeString(),is(GameConstants.HILLS));
     }
 
+    //Tile at (2,2) must be of type mountains
     @Test
     public void tileAt_2_2ShouldBeMountains() {
         Position pos = new Position(2,2);
         assertThat(game.getTileAt(pos).getTypeString(),is(GameConstants.MOUNTAINS));
     }
 
+    //All other tile positions need to be of plains types
     @Test
     public void otherTilesShouldBePlains(){
       Position pos = new Position(5,5);
@@ -105,8 +108,7 @@ public class TestAlphaCiv {
       assertThat(game.getTileAt(pos).getTypeString(), is((GameConstants.PLAINS)));
     }
 
-
-
+    //Need to start with a red archer at (2,0)
     @Test
     public void redArcherShouldBeAt_2_0() {
         Position pos = new Position(2,0);
@@ -114,6 +116,7 @@ public class TestAlphaCiv {
         assertThat(game.getUnitAt(pos).getOwner(), is(Player.RED));
     }
 
+    //Need to start with a blue legion at (3,2)
     @Test
     public void blueLegionShouldBeAt_3_2() {
         Position pos = new Position(3,2);
@@ -121,6 +124,7 @@ public class TestAlphaCiv {
         assertThat(game.getUnitAt(pos).getOwner(), is(Player.BLUE));
     }
 
+    //Need to start with a red settler at (4,3)
     @Test
     public void redSettlerShouldBeAt_4_3() {
         Position pos = new Position(4,3);
@@ -128,11 +132,13 @@ public class TestAlphaCiv {
         assertThat(game.getUnitAt(pos).getOwner(), is(Player.RED));
     }
 
+    //The game age at start must be 4000 BC
     @Test
     public void gameStartsAt4000BC() {
       assertThat("Game should start at 4000BC (-4000)", game.getAge(), is(-4000));
     }
 
+    //Every round, the game age should increase by 100
     @Test
     public void gameAdvances100YearsPerRound() {
       int ageInit = game.getAge();
@@ -144,6 +150,7 @@ public class TestAlphaCiv {
       assertThat("Game should advance 100 years per round", ageDiff, is(100));
     }
 
+    //Red should win once the age 3000BC
     @Test
     public void redWinsAt3000BC() {
         while (game.getAge() < -3000) {
@@ -153,6 +160,7 @@ public class TestAlphaCiv {
         assertThat(game.getWinner(), is(Player.RED));
     }
 
+    //The attacker always beats the defender in alphaciv
     @Test
     public void attackerAlwaysWinsCombat() {
       // Move red unit to blue
@@ -167,6 +175,7 @@ public class TestAlphaCiv {
 
     }
 
+    //Settlers should not be able to perform actions yet
     @Test
     public void settlerActionsDoNothing() {
         // Settler Action does nothing
@@ -175,22 +184,26 @@ public class TestAlphaCiv {
         assertThat("No city should be built", game.getCityAt(pos), is(nullValue()));
     }
 
+    //A red city should be placed at (1,1) on start
     @Test
     public void redCityAt_1_1() {
         assertThat(game.getCityAt(new Position(1,1)).getOwner(), is(Player.RED));
     }
 
+    //A blue city should be places at (4,1) on start
     @Test
     public void blueCityAt_4_1() {
         assertThat(game.getCityAt(new Position(4,1)).getOwner(), is(Player.BLUE));
     }
 
+    //The city population in alphaciv is always one
     @Test
     public void cityPopulationAlwaysOne(){
         Position pos = new Position(1, 1);
         assertThat((game.getCityAt(pos)).getSize(), is(1));
     }
 
+    //Each round, the cities should produce six population
     @Test
     public void citiesProduceSixProductionPerRound(){
         Position pos = new Position(1, 1);
@@ -203,6 +216,7 @@ public class TestAlphaCiv {
         assertThat(treasuryDiff, is(6));
     }
 
+    //Once a city has enough production a settler should be placed
     @Test
     public void cityCanSetProductionAndUnitIsPlacedWhenEnough(){
         Position pos = new Position(1, 1);

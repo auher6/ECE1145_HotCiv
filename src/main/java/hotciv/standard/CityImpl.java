@@ -24,13 +24,21 @@ public class CityImpl implements City{
     public int getTreasury() {
         return treasury;
     }
+
+    //Set the treasury balance
     public void setTreasury(int balance){treasury = balance;}
+
     public String getProduction() {
         return production;
     }
+
+    //Set the production type for the city
     public void setProduction(String unitType){production = unitType;}
+
     public String getWorkforceFocus() {
         return workForceFocus;
     }
+
+    //Set the workforce focus
     public void setWorkforceFocus(String balance){workForceFocus = balance;}
 }

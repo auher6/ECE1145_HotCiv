@@ -10,7 +10,8 @@ public class UnitImpl implements Unit{
     private int moveCount;
     private int attackStrength;
     private int defensiveStrength;
-    
+
+    //Constructor
     public UnitImpl( String unit, Player user) {
         unitType = unit;
         owner = user;
