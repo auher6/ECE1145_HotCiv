@@ -41,65 +41,97 @@ public class GameImpl implements Game {
     private Map<Position, Unit> unitMap = new HashMap<>();
     private Map<Position, City> cityMap = new HashMap<>();
 
-  public void constructBoard(){
-      // AlphaCiv board setup
-      int k = 0;
-      for (int i = 0; i < 16; i++) {
-          for (int j = 0; j < 16; j++) {
+    public void constructBoard() {
+        // AlphaCiv board setup
+        int k = 0;
+        for (int i = 0; i < 16; i++) {
+            for (int j = 0; j < 16; j++) {
 
-              if (i == 0 && j == 1)
-                  board[i][j] = new TileImpl(GameConstants.HILLS);
-              else if (i == 1 && j == 0)
-                  board[i][j] = new TileImpl(GameConstants.OCEANS);
-              else if (i == 2 && j == 2)
-                  board[i][j] = new TileImpl(GameConstants.MOUNTAINS);
-              else
-              board[i][j] = new TileImpl(GameConstants.PLAINS);
+                if (i == 0 && j == 1)
+                    board[i][j] = new TileImpl(GameConstants.HILLS);
+                else if (i == 1 && j == 0)
+                    board[i][j] = new TileImpl(GameConstants.OCEANS);
+                else if (i == 2 && j == 2)
+                    board[i][j] = new TileImpl(GameConstants.MOUNTAINS);
+                else
+                    board[i][j] = new TileImpl(GameConstants.PLAINS);
 
-          }
-      }
+            }
+        }
 
-      // adding alphaCiv Units
-      Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
-      unitMap.put(new Position(2, 0), redArcher);
+        // adding alphaCiv Units
+        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        unitMap.put(new Position(2, 0), redArcher);
 
-      Unit blueLegion = new UnitImpl(GameConstants.LEGION, Player.BLUE);
-      unitMap.put(new Position(3, 2), blueLegion);
+        Unit blueLegion = new UnitImpl(GameConstants.LEGION, Player.BLUE);
+        unitMap.put(new Position(3, 2), blueLegion);
 
-      Unit redSettler = new UnitImpl(GameConstants.SETTLER, Player.RED);
-      unitMap.put(new Position(4, 3), redSettler);
+        Unit redSettler = new UnitImpl(GameConstants.SETTLER, Player.RED);
+        unitMap.put(new Position(4, 3), redSettler);
 
-      City blueCity = new CityImpl(Player.BLUE);
-      cityMap.put(new Position(4,1),blueCity);
+        City blueCity = new CityImpl(Player.BLUE);
+        cityMap.put(new Position(4, 1), blueCity);
 
-      City redCity =  new CityImpl(Player.RED);
-      cityMap.put(new Position(1,1), redCity);
-  }
-  public Tile getTileAt( Position p ) {
-      return board[p.getRow()][p.getColumn()]; }
-  public Unit getUnitAt( Position p ) {
-      return unitMap.get(p); }
+        City redCity = new CityImpl(Player.RED);
+        cityMap.put(new Position(1, 1), redCity);
+    }
 
-  public City getCityAt( Position p ) {
-      return cityMap.get(p); }
-  public Player getPlayerInTurn() { return playerInTurn; }
-  public Player getWinner() {
-      if(age >= -3000)
-          return Player.RED;
-      else
-          return null;
-  }
-  public int getAge() { return age; }
-  public boolean moveUnit( Position from, Position to ) {return false;}
-  public void endOfTurn() {
-      if(playerInTurn == Player.RED)
-          playerInTurn = Player.BLUE;
-      else if(playerInTurn == Player.BLUE) {
-          age += 100;
-          playerInTurn = Player.RED;
-      }
-  }
-  public void changeWorkForceFocusInCityAt( Position p, String balance ) {getCityAt(p).setWorkforceFocus(balance);}
-  public void changeProductionInCityAt( Position p, String unitType ) {getCityAt(p).setProduction(unitType);}
-  public void performUnitActionAt( Position p ) {}
+    public Tile getTileAt(Position p) {
+        return board[p.getRow()][p.getColumn()];
+    }
+
+    public Unit getUnitAt(Position p) {
+        return unitMap.get(p);
+    }
+
+    public City getCityAt(Position p) {
+        return cityMap.get(p);
+    }
+
+    public Player getPlayerInTurn() {
+        return playerInTurn;
+    }
+
+    public Player getWinner() {
+        if (age >= -3000)
+            return Player.RED;
+        else
+            return null;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public boolean moveUnit(Position from, Position to) {
+        Unit moving_unit =  getUnitAt(from);
+        unitMap.put(to, moving_unit);
+
+
+        return true;
+    }
+
+    public void endOfTurn() {
+        if (playerInTurn == Player.RED)
+            playerInTurn = Player.BLUE;
+        else if (playerInTurn == Player.BLUE) {
+            age += 100;
+            playerInTurn = Player.RED;
+        }
+    }
+
+    public void changeWorkForceFocusInCityAt(Position p, String balance) {
+        getCityAt(p).setWorkforceFocus(balance);
+    }
+
+    public void changeProductionInCityAt(Position p, String unitType) {
+        getCityAt(p).setProduction(unitType);
+    }
+
+    public void performUnitActionAt(Position p) {
+    }
+
+    public void placeUnitAt(Position p, Unit n) {
+        unitMap.put(p, n);
+    }
 }
