@@ -1,7 +1,7 @@
 package hotciv.standard;
 
 import hotciv.framework.*;
-
+// This is a hotfix for release 2.1
 public class CityImpl implements City{
 
     //Private variables
