@@ -42,6 +42,11 @@ public class GameImpl implements Game {
     private Map<Position, Unit> unitMap = new HashMap<>();
     private Map<Position, City> cityMap = new HashMap<>();
 
+    private AgingStrategy agingStrategy;
+    private WinningStrategy winningStrategy;
+    private MapStrategy mapStrategy;
+    private ActionStrategy actionStrategy;
+
     //Creates the board we need with settlements and cities in the right spots
     //and of the right type
     public void constructBoard() {
