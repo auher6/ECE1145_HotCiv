@@ -147,7 +147,7 @@ public class TestAlphaCiv {
       }
       int ageNext = game.getAge();
       int ageDiff = ageNext - ageInit;
-      assertThat("Game should advance 100 years per round", ageDiff, is(100));
+      assertThat(ageDiff, is(100));
     }
 
     //Red should win once the age 3000BC
@@ -156,7 +156,7 @@ public class TestAlphaCiv {
         while (game.getAge() < -3000) {
             game.endOfTurn();
         }
-        assertThat("Year should be 3000 BC (-3000)", game.getAge(), is(-3000));
+        assertThat(game.getAge(), is(-3000));
         assertThat(game.getWinner(), is(Player.RED));
     }
 

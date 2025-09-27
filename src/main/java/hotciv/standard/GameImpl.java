@@ -47,6 +47,18 @@ public class GameImpl implements Game {
     private MapStrategy mapStrategy;
     private ActionStrategy actionStrategy;
 
+    // Default constructor (defaults to alphaCiv)
+    public GameImpl() {
+        this(new AlphaAgingStrategy(), new AlphaWinningStrategy());
+    }
+
+    // New constructor for direct injection
+    public GameImpl(AgingStrategy agingStrategy, WinningStrategy winningStrategy) {
+        this.agingStrategy = agingStrategy;
+        this.winningStrategy = winningStrategy;
+        constructBoard();
+    }
+
     //Creates the board we need with settlements and cities in the right spots
     //and of the right type
     public void constructBoard() {
@@ -98,10 +110,7 @@ public class GameImpl implements Game {
 
   public Player getPlayerInTurn() { return playerInTurn; }
   public Player getWinner() {
-      if(age >= -3000)
-          return Player.RED;
-      else
-          return null;
+      return winningStrategy.getWinner(this);
   }
   public int getAge() { return age; }
     public boolean moveUnit(Position from, Position to) {
@@ -114,7 +123,7 @@ public class GameImpl implements Game {
       if(playerInTurn == Player.RED)
           playerInTurn = Player.BLUE;
       else if(playerInTurn == Player.BLUE) {
-          age += 100;
+          age = agingStrategy.nextAge(age);
           playerInTurn = Player.RED;
 
           for (Map.Entry<Position, City> e : cityMap.entrySet()) {
