@@ -18,6 +18,10 @@ public class CityImpl implements City{
     public Player getOwner() {
         return owner;
     }
+
+    //Set city owner
+    public void setOwner(Player newOwner)  { owner = newOwner; }
+
     public int getSize() {
         return size;
     }

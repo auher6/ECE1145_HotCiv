@@ -14,7 +14,7 @@ public class TestBetaCiv {
     /** Fixture for alphaciv testing. */
     @Before
     public void setUp() {
-        game = new GameImpl(new BetaAgingStrategy(), new BetaWinningStrategy());
+        game = new GameImpl(new BetaAgingStrategy(), new BetaWinningStrategy(), new AlphaMapStrategy(), new AlphaActionStrategy());
         ((GameImpl)game).constructBoard();
     }
     ///////////////////////////////////////////////////////
@@ -83,5 +83,23 @@ public class TestBetaCiv {
         }
 
         assertNull(game.getWinner());
+    }
+
+    @Test
+    public void winnerinBetaCiv(){
+        while (game.getAge() < 2500) {
+            game.endOfTurn();
+        }
+
+        assertNull(game.getWinner());
+
+        while (game.getAge() < 2000) {
+            game.endOfTurn();
+        }
+
+        City city = game.getCityAt(new Position(4,1));
+        ((CityImpl) city).setOwner(Player.RED);
+
+        assertThat(game.getWinner(), is(Player.RED));
     }
 }

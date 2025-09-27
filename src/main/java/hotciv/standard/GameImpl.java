@@ -49,13 +49,15 @@ public class GameImpl implements Game {
 
     // Default constructor (defaults to alphaCiv)
     public GameImpl() {
-        this(new AlphaAgingStrategy(), new AlphaWinningStrategy());
+        this(new AlphaAgingStrategy(), new AlphaWinningStrategy(), new AlphaMapStrategy(), new AlphaActionStrategy());
     }
 
     // New constructor for direct injection
-    public GameImpl(AgingStrategy agingStrategy, WinningStrategy winningStrategy) {
+    public GameImpl(AgingStrategy agingStrategy, WinningStrategy winningStrategy, MapStrategy mapStrategy, ActionStrategy actionStrategy) {
         this.agingStrategy = agingStrategy;
         this.winningStrategy = winningStrategy;
+        this.mapStrategy = mapStrategy;
+        this.actionStrategy = actionStrategy;
         constructBoard();
     }
 
