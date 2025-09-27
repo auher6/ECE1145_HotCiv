@@ -19,7 +19,7 @@ public class TestGammaCiv {
     }
     ///////////////////////////////////////////////////////
     // SETTLER TESTS
-    /////////////////////////////////////////ga//////////////
+    ///////////////////////////////////////////////////////
     @Test
     public void removeUnitOnAction(){
         // Adding Blue Settler
@@ -37,8 +37,30 @@ public class TestGammaCiv {
         ((GameImpl)game).placeUnitAt(new Position(6, 6), blueSettler);
         game.performUnitActionAt(new Position(6, 6));
 
-        assertThat("City", game.getUnitAt(new Position(6, 6)), is(nullValue()));
+        assertNotNull("City Exists", game.getCityAt(new Position(6, 6)));
     }
+
+    @Test
+    public void cityOwnerBuiltBySettler(){
+        Unit blueSettler = new UnitImpl(GameConstants.SETTLER, Player.BLUE);
+        ((GameImpl)game).placeUnitAt(new Position(6, 6), blueSettler);
+        game.performUnitActionAt(new Position(6, 6));
+
+        assertThat("City Owned by Blue", game.getCityAt(new Position(6, 6)).getOwner(), is(Player.BLUE));
+    }
+
+    @Test
+    public void citySizeIsOne(){
+        Unit blueSettler = new UnitImpl(GameConstants.SETTLER, Player.BLUE);
+        ((GameImpl)game).placeUnitAt(new Position(6, 6), blueSettler);
+        game.performUnitActionAt(new Position(6, 6));
+
+        assertThat("City Size is 1", game.getCityAt(new Position(6, 6)).getSize(), is(1));
+    }
+
+    ///////////////////////////////////////////////////////
+    // ARCHER TESTS
+    ///////////////////////////////////////////////////////
 
 
 }

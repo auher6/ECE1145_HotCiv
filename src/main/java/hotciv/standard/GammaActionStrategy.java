@@ -9,6 +9,10 @@ public class GammaActionStrategy implements ActionStrategy {
         // Check which action has to be completed
         if (performative_unit.getTypeString().equals(GameConstants.SETTLER)) {
             ((GameImpl)game).removeUnitAt(p);
+
+            City new_city = new CityImpl(performative_unit.getOwner());
+            ((GameImpl)game).placeCityAt(p, new_city);
+
         }
 
 

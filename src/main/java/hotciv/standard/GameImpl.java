@@ -171,4 +171,8 @@ public class GameImpl implements Game {
   public void removeUnitAt(Position p) {
       unitMap.remove(p);
   }
+
+  public void placeCityAt(Position p, City c) {
+      cityMap.put(p, c);
+  }
 }
