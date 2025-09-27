@@ -64,44 +64,6 @@ public class GameImpl implements Game {
         this.cityMap = mapStrategy.defineCities();
     }
 
-    //Creates the board we need with settlements and cities in the right spots
-    //and of the right type
-    /*public void constructBoard() {
-        // AlphaCiv board setup
-        int k = 0;
-        for (int i = 0; i < 16; i++) {
-            for (int j = 0; j < 16; j++) {
-                //Certain tiles need to be of different terrain types
-                if (i == 0 && j == 1)
-                    board[i][j] = new TileImpl(GameConstants.HILLS);
-                else if (i == 1 && j == 0)
-                    board[i][j] = new TileImpl(GameConstants.OCEANS);
-                else if (i == 2 && j == 2)
-                    board[i][j] = new TileImpl(GameConstants.MOUNTAINS);
-                else
-                    board[i][j] = new TileImpl(GameConstants.PLAINS);
-
-            }
-        }
-
-        // Adding alphaCiv Units
-        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
-        unitMap.put(new Position(2, 0), redArcher);
-
-        Unit blueLegion = new UnitImpl(GameConstants.LEGION, Player.BLUE);
-        unitMap.put(new Position(3, 2), blueLegion);
-
-        Unit redSettler = new UnitImpl(GameConstants.SETTLER, Player.RED);
-        unitMap.put(new Position(4, 3), redSettler);
-
-        // Adding the alpha civ cities
-        City blueCity = new CityImpl(Player.BLUE);
-        cityMap.put(new Position(4, 1), blueCity);
-
-        City redCity = new CityImpl(Player.RED);
-        cityMap.put(new Position(1, 1), redCity);
-    }*/
-
     public Tile getTileAt(Position p) {
         return board.get(p);
     }
