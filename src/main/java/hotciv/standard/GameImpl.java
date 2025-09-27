@@ -38,7 +38,7 @@ public class GameImpl implements Game {
     private int age = -4000;
 
     // Maps/Matrices
-    private Tile[][] board = new Tile[16][16];
+    private Map<Position, Tile> board = new HashMap<>();
     private Map<Position, Unit> unitMap = new HashMap<>();
     private Map<Position, City> cityMap = new HashMap<>();
 
@@ -58,12 +58,15 @@ public class GameImpl implements Game {
         this.winningStrategy = winningStrategy;
         this.mapStrategy = mapStrategy;
         this.actionStrategy = actionStrategy;
-        constructBoard();
+        //constructBoard();
+        this.board = mapStrategy.defineWorld();
+        this.unitMap = mapStrategy.defineUnits();
+        this.cityMap = mapStrategy.defineCities();
     }
 
     //Creates the board we need with settlements and cities in the right spots
     //and of the right type
-    public void constructBoard() {
+    /*public void constructBoard() {
         // AlphaCiv board setup
         int k = 0;
         for (int i = 0; i < 16; i++) {
@@ -97,10 +100,10 @@ public class GameImpl implements Game {
 
         City redCity = new CityImpl(Player.RED);
         cityMap.put(new Position(1, 1), redCity);
-    }
+    }*/
 
     public Tile getTileAt(Position p) {
-        return board[p.getRow()][p.getColumn()];
+        return board.get(p);
     }
 
     public Unit getUnitAt(Position p) {
