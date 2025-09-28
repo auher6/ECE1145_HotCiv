@@ -81,9 +81,15 @@ public class GameImpl implements Game {
   }
   public int getAge() { return age; }
     public boolean moveUnit(Position from, Position to) {
-        Unit moving_unit =  getUnitAt(from);
-        unitMap.put(to, moving_unit);
-        return true;
+
+        if (actionStrategy.canUnitMove(this, from)) {
+            Unit moving_unit = getUnitAt(from);
+            unitMap.put(to, moving_unit);
+            return true;
+        }
+        else
+            return false;
+
     }
   public void endOfTurn() {
         //Switch the player turn
@@ -123,10 +129,21 @@ public class GameImpl implements Game {
   }
   public void changeWorkForceFocusInCityAt( Position p, String balance ) {((CityImpl)getCityAt(p)).setWorkforceFocus(balance);}
   public void changeProductionInCityAt( Position p, String unitType ) {((CityImpl)getCityAt(p)).setProduction(unitType);}
-  public void performUnitActionAt( Position p ) {};
+  public void performUnitActionAt( Position p ) {
+    actionStrategy.performUnitAction(this, p);
+
+  };
 
     //Utilized to place a unit at a specific position
   public void placeUnitAt(Position p, Unit n) {
         unitMap.put(p, n);
+  }
+
+  public void removeUnitAt(Position p) {
+      unitMap.remove(p);
+  }
+
+  public void placeCityAt(Position p, City c) {
+      cityMap.put(p, c);
   }
 }
