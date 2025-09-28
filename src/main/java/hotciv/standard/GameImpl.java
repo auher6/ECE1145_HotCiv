@@ -116,9 +116,15 @@ public class GameImpl implements Game {
   }
   public int getAge() { return age; }
     public boolean moveUnit(Position from, Position to) {
-        Unit moving_unit =  getUnitAt(from);
-        unitMap.put(to, moving_unit);
-        return true;
+
+        if (actionStrategy.canUnitMove(this, from)) {
+            Unit moving_unit = getUnitAt(from);
+            unitMap.put(to, moving_unit);
+            return true;
+        }
+        else
+            return false;
+
     }
   public void endOfTurn() {
         //Switch the player turn

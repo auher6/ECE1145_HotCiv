@@ -9,4 +9,8 @@ public class AlphaActionStrategy implements ActionStrategy {
     public void performUnitAction(Game game, Position p) {
         return;
     }
+
+    public boolean canUnitMove(Game game, Position p) {
+        return true;
+    }
 }

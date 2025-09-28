@@ -62,5 +62,58 @@ public class TestGammaCiv {
     // ARCHER TESTS
     ///////////////////////////////////////////////////////
 
+    @Test
+    public void archerStrengthDoubled(){
+        Position p = new Position(10, 10);
+        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        ((GameImpl)game).placeUnitAt(p, redArcher);
+        int oldStrength = game.getUnitAt(p).getDefensiveStrength();
+        game.performUnitActionAt(p);
+
+        assertThat("Archer has Double Defensive Strength", game.getUnitAt(p).getDefensiveStrength(), is(2*oldStrength));
+    }
+
+    @Test
+    public void archerActionTwice(){
+        Position p = new Position(10, 10);
+        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        ((GameImpl)game).placeUnitAt(p, redArcher);
+        int oldStrength = game.getUnitAt(p).getDefensiveStrength();
+        game.performUnitActionAt(p);
+        game.performUnitActionAt(p);
+
+        assertThat("Archer Fortified and Unfortified", game.getUnitAt(p).getDefensiveStrength(), is(oldStrength));
+    }
+
+    @Test
+    public void archerCanMove(){
+        Position p = new Position(10, 10);
+        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        ((GameImpl)game).placeUnitAt(p, redArcher);
+
+        assertTrue("Archer Can Move", game.moveUnit(p, new Position(11, 11)));
+    }
+
+    @Test
+    public void archerCantMove(){
+        Position p = new Position(10, 10);
+        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        ((GameImpl)game).placeUnitAt(p, redArcher);
+        game.performUnitActionAt(p);
+
+        assertFalse("Archer Can't Move", game.moveUnit(p, new Position(11, 11)));
+    }
+
+    @Test
+    public void archerCanMoveAfterDoubleAction(){
+        Position p = new Position(10, 10);
+        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        ((GameImpl)game).placeUnitAt(p, redArcher);
+        int oldStrength = game.getUnitAt(p).getDefensiveStrength();
+        game.performUnitActionAt(p);
+        game.performUnitActionAt(p);
+
+        assertTrue("Archer Can Move After Double Action", game.moveUnit(p, new Position(11, 11)));
+    }
 
 }

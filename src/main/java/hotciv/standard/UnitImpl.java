@@ -9,7 +9,7 @@ public class UnitImpl implements Unit{
     private Player owner;
     private int moveCount;
     private int attackStrength;
-    private int defensiveStrength;
+    private int defensiveStrength = 1;
 
     //Constructor
     public UnitImpl( String unit, Player user) {
@@ -35,5 +35,13 @@ public class UnitImpl implements Unit{
 
     public int getAttackingStrength() {
         return attackStrength;
+    }
+
+    public void doubleDefensiveStrength() {
+        defensiveStrength *= 2;
+    }
+
+    public void halfDefensiveStrength() {
+        defensiveStrength /= 2;
     }
 }

@@ -12,9 +12,19 @@ public class GammaActionStrategy implements ActionStrategy {
 
             City newCity = new CityImpl(performativeUnit.getOwner());
             ((GameImpl)game).placeCityAt(p, newCity);
-
         }
+        else if(performativeUnit.getTypeString().equals(GameConstants.ARCHER)) {
+            if (performativeUnit.getDefensiveStrength() == 1)
+                ((UnitImpl)performativeUnit).doubleDefensiveStrength();
+            else
+                ((UnitImpl)performativeUnit).halfDefensiveStrength();
+        }
+    }
 
+    @Override
+    public boolean canUnitMove(Game game, Position p) {
+        Unit performativeUnit = game.getUnitAt(p);
 
+        return !(performativeUnit.getDefensiveStrength() == 2);
     }
 }
