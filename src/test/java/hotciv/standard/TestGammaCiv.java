@@ -15,7 +15,6 @@ public class TestGammaCiv {
     @Before
     public void setUp() {
         game = new GameImpl(new BetaAgingStrategy(), new BetaWinningStrategy(), new DeltaMapStrategy(), new GammaActionStrategy());
-        ((GameImpl)game).constructBoard();
     }
     ///////////////////////////////////////////////////////
     // SETTLER TESTS
