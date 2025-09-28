@@ -6,12 +6,15 @@ import java.util.HashMap;
 
 public class AlphaMapStrategy implements MapStrategy {
 
+    //Hash maps to hold our structures and their position pair
     public HashMap<Position, Tile> tileMap;
     public HashMap<Position, Unit> unitMap;
     public HashMap<Position, City> cityMap;
     private String[] layout;
 
+
     public AlphaMapStrategy () {
+        //This layout is transformed into the dfifferent terrain types (16x16)
         this.layout =
                 new String[]{
                 "ohoooooooooooooo",  // row 0 (0,1) = h, others plains
@@ -56,10 +59,11 @@ public class AlphaMapStrategy implements MapStrategy {
                 });
             }
         }
+        //Returns populated hashmap
         return theWorld;
     }
 
-
+    //Place the units that are needed for the start of the game
     @Override
     public HashMap<Position, Unit> defineUnits() {
         HashMap<Position, Unit> units = new HashMap<>();
@@ -68,9 +72,11 @@ public class AlphaMapStrategy implements MapStrategy {
         units.put(new Position(3, 2), new UnitImpl(GameConstants.LEGION, Player.BLUE));
         units.put(new Position(4, 3), new UnitImpl(GameConstants.SETTLER, Player.RED));
 
+        //Returns populated hashmap
         return units;
     }
 
+    //Place the cities that are needed for the start of the game
     @Override
     public HashMap<Position, City> defineCities() {
         HashMap<Position, City> cities = new HashMap<>();
@@ -78,6 +84,7 @@ public class AlphaMapStrategy implements MapStrategy {
         cities.put(new Position(4, 1), new CityImpl(Player.BLUE));
         cities.put(new Position(1, 1), new CityImpl(Player.RED));
 
+        //Returns populated hashmap
         return cities;
     }
 }

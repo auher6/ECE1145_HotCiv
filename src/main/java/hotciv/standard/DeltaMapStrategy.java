@@ -6,12 +6,14 @@ import java.util.HashMap;
 
 public class DeltaMapStrategy implements MapStrategy {
 
+    //Hashmaps to store our structures and their position
     public HashMap<Position, Tile> tileMap;
     public HashMap<Position, Unit> unitMap;
     public HashMap<Position, City> cityMap;
     private String[] layout;
 
     public DeltaMapStrategy () {
+        //Defies te terrain types on 16x16 grid
         this.layout =
                 new String[] {
                         "...ooMooooo.....",
@@ -32,6 +34,8 @@ public class DeltaMapStrategy implements MapStrategy {
                         ".....ooooooooo..",
                 };
     }
+
+    //Take the layout and interpret the terrains, store in hashmap
     @Override
     public HashMap<Position,Tile> defineWorld() {
     // Basically we use a 'data driven' approach - code the
@@ -55,10 +59,11 @@ public class DeltaMapStrategy implements MapStrategy {
                 });
             }
         }
+        //Returns populated hashmap
         return theWorld;
     }
 
-
+    //Produces hashmap with the needed units
     @Override
     public HashMap<Position, Unit> defineUnits() {
         HashMap<Position, Unit> units = new HashMap<>();
@@ -67,9 +72,11 @@ public class DeltaMapStrategy implements MapStrategy {
         units.put(new Position(3, 2), new UnitImpl(GameConstants.LEGION, Player.BLUE));
         units.put(new Position(4, 3), new UnitImpl(GameConstants.SETTLER, Player.RED));
 
+        //Returns populated hashmap
         return units;
     }
 
+    //Produces hashmap with the needed cities
     @Override
     public HashMap<Position, City> defineCities() {
         HashMap<Position, City> cities = new HashMap<>();
@@ -77,6 +84,7 @@ public class DeltaMapStrategy implements MapStrategy {
         cities.put(new Position(4, 5), new CityImpl(Player.BLUE));
         cities.put(new Position(8, 12), new CityImpl(Player.RED));
 
+        //Returns populated hashmap
         return cities;
     }
 }
