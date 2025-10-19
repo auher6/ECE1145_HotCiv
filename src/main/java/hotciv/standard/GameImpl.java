@@ -74,7 +74,8 @@ public class GameImpl implements Game {
 
   public City getCityAt( Position p ) {
       return cityMap.get(p); }
-
+  public Map<Position, City> getCityMap(){
+      return cityMap; }
   public Player getPlayerInTurn() { return playerInTurn; }
   public Player getWinner() {
       return winningStrategy.getWinner(this);
