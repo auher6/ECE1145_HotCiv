@@ -5,21 +5,24 @@ import hotciv.framework.*;
 public class EpsilonCivFactory implements GameFactory {
     @Override
     public ActionStrategy createActionStrategy() {
-        return null;
+        return new AlphaActionStrategy();
     }
 
     @Override
     public AgingStrategy createAgingStrategy() {
-        return null;
+        return new AlphaAgingStrategy();
     }
 
     @Override
     public MapStrategy createMapStrategy() {
-        return null;
+        return new AlphaMapStrategy();
     }
 
     @Override
     public WinningStrategy createWinningStrategy() {
-        return null;
+        return new EpsilonWinningStrategy();
     }
+
+    @Override
+    public BattleStrategy createBattleStrategy() { return new EpsilonBattleStrategy(); }
 }

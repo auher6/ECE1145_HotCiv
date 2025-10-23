@@ -5,4 +5,5 @@ public interface GameFactory {
     AgingStrategy createAgingStrategy();
     MapStrategy  createMapStrategy();
     WinningStrategy createWinningStrategy();
+    BattleStrategy createBattleStrategy();
 }
