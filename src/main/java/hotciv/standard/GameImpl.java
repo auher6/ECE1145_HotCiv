@@ -48,16 +48,16 @@ public class GameImpl implements Game {
     private ActionStrategy actionStrategy;
 
     // Default constructor (defaults to alphaCiv)
-    public GameImpl() {
-        this(new AlphaAgingStrategy(), new AlphaWinningStrategy(), new AlphaMapStrategy(), new AlphaActionStrategy());
-    }
+    //public GameImpl(AlphaCivFactory alphaCivFactory) {
+    //    this(new AlphaAgingStrategy(), new AlphaWinningStrategy(), new AlphaMapStrategy(), new AlphaActionStrategy());
+    //}
 
     // New constructor for direct injection
-    public GameImpl(AgingStrategy agingStrategy, WinningStrategy winningStrategy, MapStrategy mapStrategy, ActionStrategy actionStrategy) {
-        this.agingStrategy = agingStrategy;
-        this.winningStrategy = winningStrategy;
-        this.mapStrategy = mapStrategy;
-        this.actionStrategy = actionStrategy;
+    public GameImpl(GameFactory gameFactory) {
+        this.agingStrategy = gameFactory.createAgingStrategy();
+        this.winningStrategy = gameFactory.createWinningStrategy();
+        this.mapStrategy = gameFactory.createMapStrategy();
+        this.actionStrategy = gameFactory.createActionStrategy();
         //constructBoard();
         this.board = mapStrategy.defineWorld();
         this.unitMap = mapStrategy.defineUnits();
@@ -72,10 +72,8 @@ public class GameImpl implements Game {
         return unitMap.get(p);
     }
 
-  public City getCityAt( Position p ) {
-      return cityMap.get(p); }
-  public Map<Position, City> getCityMap(){
-      return cityMap; }
+    public City getCityAt( Position p ) { return cityMap.get(p); }
+
   public Player getPlayerInTurn() { return playerInTurn; }
   public Player getWinner() {
       return winningStrategy.getWinner(this);

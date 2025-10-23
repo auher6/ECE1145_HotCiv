@@ -17,7 +17,7 @@ public class TestGammaCiv {
     /** Fixture for GammaCiv testing. */
     @Before
     public void setUp() {
-        game = new GameImpl(new BetaAgingStrategy(), new BetaWinningStrategy(), new DeltaMapStrategy(), new GammaActionStrategy());
+        game = new GameImpl(new GammaCivFactory());
     }
     ///////////////////////////////////////////////////////
     // SETTLER TESTS
