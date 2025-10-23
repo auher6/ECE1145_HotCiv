@@ -25,4 +25,7 @@ public class BetaCivFactory implements GameFactory {
     public WinningStrategy createWinningStrategy() {
         return new BetaWinningStrategy();
     }
+
+    @Override
+    public BattleStrategy createBattleStrategy() { return null; }
 }

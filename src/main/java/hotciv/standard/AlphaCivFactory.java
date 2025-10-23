@@ -25,4 +25,7 @@ public class AlphaCivFactory implements GameFactory {
     public WinningStrategy createWinningStrategy() {
         return new AlphaWinningStrategy();
     }
+
+    @Override
+    public BattleStrategy createBattleStrategy() { return null; }
 }
