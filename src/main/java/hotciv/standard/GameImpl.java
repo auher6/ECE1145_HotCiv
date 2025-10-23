@@ -36,6 +36,8 @@ public class GameImpl implements Game {
     //Private variables
     private Player playerInTurn = Player.RED;
     private int age = -4000;
+    private int redWins = 0;
+    private int blueWins = 0;
 
     // Maps/Matrices
     private Map<Position, Tile> board = new HashMap<>();
@@ -78,6 +80,21 @@ public class GameImpl implements Game {
         return cityMap;
     }
 
+    public int getPlayerWins(Player player){
+        if(player == Player.RED)
+            return redWins;
+        else if(player == Player.BLUE)
+            return blueWins;
+        else
+            return 0;
+    }
+
+    public void incrementPlayerWins(Player player){
+        if(player == Player.RED)
+            redWins++;
+        else if(player == Player.BLUE)
+            blueWins++;
+    }
 
     public Player getPlayerInTurn() { return playerInTurn; }
   public Player getWinner() {
