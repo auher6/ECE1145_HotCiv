@@ -24,5 +24,5 @@ public class ZetaCivFactory implements GameFactory {
     }
 
     @Override
-    public BattleStrategy createBattleStrategy() { return new ZetaBattleStrategy(); }
+    public BattleStrategy createBattleStrategy() { return null; }
 }
