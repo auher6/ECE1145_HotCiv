@@ -10,13 +10,11 @@ public class EpsilonCivFactory implements GameFactory {
 
     @Override
     public AgingStrategy createAgingStrategy() {
-        return null;
+        return new AlphaAgingStrategy();
     }
 
     @Override
-    public MapStrategy createMapStrategy() {
-        return null;
-    }
+    public MapStrategy createMapStrategy() { return new AlphaMapStrategy(); }
 
     @Override
     public WinningStrategy createWinningStrategy() {

@@ -7,7 +7,7 @@ public class ZetaWinningStrategy implements WinningStrategy {
     @Override
     public Player getWinner(Game game) {
         if (game.getAge() < -2000) {
-            Map<Position, City> cities = game.getCityMap();
+            Map<Position, City> cities = ((GameImpl)game).getCityMap();
 
             // Bail Out Early
             if (cities.isEmpty())

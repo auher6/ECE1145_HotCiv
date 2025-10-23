@@ -6,7 +6,7 @@ import java.util.Map;
 public class BetaWinningStrategy implements WinningStrategy {
     @Override
     public Player getWinner(Game game) {
-        Map<Position, City> cities = game.getCityMap();
+        Map<Position, City> cities = ((GameImpl)game).getCityMap();
 
         // Bail Out Early
         if (cities.isEmpty()) {
