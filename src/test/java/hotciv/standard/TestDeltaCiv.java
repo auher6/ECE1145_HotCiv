@@ -18,7 +18,7 @@ public class TestDeltaCiv {
     /** Fixture for deltaciv testing. */
     @Before
     public void setUp() {
-        game = new GameImpl(new AlphaAgingStrategy(), new AlphaWinningStrategy(), new DeltaMapStrategy(), new AlphaActionStrategy());
+        game = new GameImpl(new DeltaCivFactory());
         delta = new DeltaMapStrategy();
         world = delta.defineWorld();
         units = delta.defineUnits();
