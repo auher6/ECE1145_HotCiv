@@ -1,4 +1,5 @@
 package hotciv.framework;
+import java.util.Map;
 
 /** Game is the central interface allowing a client to access and
  * modify the state of a HotCiv game.  
@@ -53,7 +54,10 @@ public interface Game {
    * @return the city at this position or null if no city here.
    */
   public City getCityAt( Position p );
-
+    /** return the city HashMap
+     * @return the cityMap in the game
+     */
+  Map<Position, City> getCityMap();
   /** return the player that is 'in turn', that is, is able to
    * move units and manage cities.
    * @return the player that is in turn

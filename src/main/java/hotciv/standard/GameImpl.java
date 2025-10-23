@@ -38,7 +38,7 @@ public class GameImpl implements Game {
     private int age = -4000;
 
     // Maps/Matrices
-    private Tile[][] board = new Tile[16][16];
+    private Map<Position, Tile> board = new HashMap<>();
     private Map<Position, Unit> unitMap = new HashMap<>();
     private Map<Position, City> cityMap = new HashMap<>();
 
@@ -58,49 +58,14 @@ public class GameImpl implements Game {
         this.winningStrategy = winningStrategy;
         this.mapStrategy = mapStrategy;
         this.actionStrategy = actionStrategy;
-        constructBoard();
-    }
-
-    //Creates the board we need with settlements and cities in the right spots
-    //and of the right type
-    public void constructBoard() {
-        // AlphaCiv board setup
-        int k = 0;
-        for (int i = 0; i < 16; i++) {
-            for (int j = 0; j < 16; j++) {
-                //Certain tiles need to be of different terrain types
-                if (i == 0 && j == 1)
-                    board[i][j] = new TileImpl(GameConstants.HILLS);
-                else if (i == 1 && j == 0)
-                    board[i][j] = new TileImpl(GameConstants.OCEANS);
-                else if (i == 2 && j == 2)
-                    board[i][j] = new TileImpl(GameConstants.MOUNTAINS);
-                else
-                    board[i][j] = new TileImpl(GameConstants.PLAINS);
-
-            }
-        }
-
-        // Adding alphaCiv Units
-        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
-        unitMap.put(new Position(2, 0), redArcher);
-
-        Unit blueLegion = new UnitImpl(GameConstants.LEGION, Player.BLUE);
-        unitMap.put(new Position(3, 2), blueLegion);
-
-        Unit redSettler = new UnitImpl(GameConstants.SETTLER, Player.RED);
-        unitMap.put(new Position(4, 3), redSettler);
-
-        // Adding the alpha civ cities
-        City blueCity = new CityImpl(Player.BLUE);
-        cityMap.put(new Position(4, 1), blueCity);
-
-        City redCity = new CityImpl(Player.RED);
-        cityMap.put(new Position(1, 1), redCity);
+        //constructBoard();
+        this.board = mapStrategy.defineWorld();
+        this.unitMap = mapStrategy.defineUnits();
+        this.cityMap = mapStrategy.defineCities();
     }
 
     public Tile getTileAt(Position p) {
-        return board[p.getRow()][p.getColumn()];
+        return board.get(p);
     }
 
     public Unit getUnitAt(Position p) {
@@ -109,7 +74,8 @@ public class GameImpl implements Game {
 
   public City getCityAt( Position p ) {
       return cityMap.get(p); }
-
+  public Map<Position, City> getCityMap(){
+      return cityMap; }
   public Player getPlayerInTurn() { return playerInTurn; }
   public Player getWinner() {
       return winningStrategy.getWinner(this);
