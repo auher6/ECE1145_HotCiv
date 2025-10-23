@@ -14,7 +14,7 @@ public class TestBetaCiv {
     /** Fixture for alphaciv testing. */
     @Before
     public void setUp() {
-        game = new GameImpl(new BetaAgingStrategy(), new BetaWinningStrategy(), new AlphaMapStrategy(), new AlphaActionStrategy());
+        game = new GameImpl(new BetaCivFactory());
     }
     ///////////////////////////////////////////////////////
     // AGING TESTS
