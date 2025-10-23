@@ -3,6 +3,9 @@ package hotciv.standard;
 import hotciv.framework.*;
 
 import org.junit.*;
+
+import javax.swing.*;
+
 import static org.junit.Assert.*;
 import static org.hamcrest.CoreMatchers.*;
 
@@ -11,7 +14,7 @@ import java.util.*;
 public class TestGammaCiv {
     private Game game;
 
-    /** Fixture for alphaciv testing. */
+    /** Fixture for GammaCiv testing. */
     @Before
     public void setUp() {
         game = new GameImpl(new GammaCivFactory());
