@@ -7,6 +7,11 @@ import java.util.Random;
 
 
 public class EpsilonBattleStrategy implements BattleStrategy {
+    private DiceStrategy dice;
+
+    public EpsilonBattleStrategy(DiceStrategy dice) {
+        this.dice = dice;
+    }
 
     @Override
     public boolean battleOutcome(Game game, Position attackP, Position defendP) {
@@ -14,9 +19,8 @@ public class EpsilonBattleStrategy implements BattleStrategy {
         int defense = calculateDefense(game, defendP);
 
         // Dice rolls
-        Random rand = new Random();
-        int d1 = rand.nextInt(6) + 1;
-        int d2 = rand.nextInt(6) + 1;
+        int d1 = dice.roll();
+        int d2 = dice.roll();
 
         if ((attack * d1) > (defense * d2)) {
             Player winner = game.getPlayerInTurn();

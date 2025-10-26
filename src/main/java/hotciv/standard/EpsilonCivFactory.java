@@ -24,5 +24,5 @@ public class EpsilonCivFactory implements GameFactory {
     }
 
     @Override
-    public BattleStrategy createBattleStrategy() { return new EpsilonBattleStrategy(); }
+    public BattleStrategy createBattleStrategy() { return new EpsilonBattleStrategy(new RandomDiceStrategy()); }
 }
