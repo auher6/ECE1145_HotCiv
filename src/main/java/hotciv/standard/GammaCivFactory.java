@@ -16,7 +16,7 @@ public class GammaCivFactory implements GameFactory {
 
     @Override
     public BattleStrategy createBattleStrategy() {
-        return null;
+        return new AlphaBattleStrategy();
     }
 
     @Override

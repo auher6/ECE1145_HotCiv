@@ -14,7 +14,7 @@ public class DeltaCivFactory implements GameFactory {
     }
 
     @Override
-    public BattleStrategy createBattleStrategy() { return null; }
+    public BattleStrategy createBattleStrategy() { return new AlphaBattleStrategy(); }
 
     @Override
     public MapStrategy createMapStrategy() {

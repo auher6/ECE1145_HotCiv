@@ -48,6 +48,7 @@ public class GameImpl implements Game {
     private WinningStrategy winningStrategy;
     private MapStrategy mapStrategy;
     private ActionStrategy actionStrategy;
+    private BattleStrategy battleStrategy;
 
     // Default constructor (defaults to alphaCiv)
     //public GameImpl(AlphaCivFactory alphaCivFactory) {
@@ -60,6 +61,7 @@ public class GameImpl implements Game {
         this.winningStrategy = gameFactory.createWinningStrategy();
         this.mapStrategy = gameFactory.createMapStrategy();
         this.actionStrategy = gameFactory.createActionStrategy();
+        this.battleStrategy = gameFactory.createBattleStrategy();
         //constructBoard();
         this.board = mapStrategy.defineWorld();
         this.unitMap = mapStrategy.defineUnits();
@@ -104,13 +106,20 @@ public class GameImpl implements Game {
     public boolean moveUnit(Position from, Position to) {
 
         if (actionStrategy.canUnitMove(this, from)) {
+
+            // Check for battle
+            if (getUnitAt(to) != null) {
+                boolean outcome = battleStrategy.battleOutcome(this, from, to);
+
+                if (!outcome)
+                    return false;
+            }
+            // Can move
             Unit moving_unit = getUnitAt(from);
             unitMap.put(to, moving_unit);
             return true;
-        }
-        else
+        } else
             return false;
-
     }
   public void endOfTurn() {
         //Switch the player turn
