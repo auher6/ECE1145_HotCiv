@@ -2,6 +2,7 @@ package hotciv.standard;
 
 import hotciv.framework.*;
 
+
 import org.junit.*;
 import static org.junit.Assert.*;
 import static org.hamcrest.CoreMatchers.*;
@@ -34,7 +35,7 @@ public class TestEpsilonCiv {
         ((GameImpl)game).placeUnitAt(defendP, blueLegion);
 
         // Red archer attacks blue archer
-        assertFalse("Defense Wins with High Dice Rolls", epsilonSetDice.battleOutcome(game, attackP, defendP));
+        assertFalse("Defense Wins with High Dice Rolls", epsilonSetDice.battleOutcome(game, attackP, defendP, redLegion));
     }
 
     @Test
@@ -51,7 +52,6 @@ public class TestEpsilonCiv {
         ((GameImpl)game).placeUnitAt(defendP, blueLegion);
 
         // Red archer attacks blue archer
-        assertTrue("Attack Wins with Same Dice (legion better on attack)", epsilonSetDice.battleOutcome(game, attackP, defendP));
+        assertTrue("Attack Wins with Same Dice (legion better on attack)", epsilonSetDice.battleOutcome(game, attackP, defendP, redLegion));
     }
-
 }

@@ -14,8 +14,8 @@ public class EpsilonBattleStrategy implements BattleStrategy {
     }
 
     @Override
-    public boolean battleOutcome(Game game, Position attackP, Position defendP) {
-        int attack = calculateAttack(game, attackP, defendP);
+    public boolean battleOutcome(Game game, Position attackP, Position defendP, Unit attackingUnit) {
+        int attack = calculateAttack(game, attackP, defendP, attackingUnit);
         int defense = calculateDefense(game, defendP);
 
         // Dice rolls
@@ -31,8 +31,7 @@ public class EpsilonBattleStrategy implements BattleStrategy {
             return false;
     }
 
-    public int calculateAttack(Game game, Position attackP, Position defendP) {
-        Unit attackingUnit = game.getUnitAt(attackP);
+    public int calculateAttack(Game game, Position attackP, Position defendP, Unit attackingUnit) {
         Player attacker = attackingUnit.getOwner();
         int attack = 0;
 
