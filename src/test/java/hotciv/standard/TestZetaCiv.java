@@ -9,7 +9,7 @@ import static org.hamcrest.CoreMatchers.*;
 import java.util.*;
 
 public class TestZetaCiv {
-    private Game game;
+    private GameImpl game;
     private WinningStrategy winStrat;
 
     /**
