@@ -176,4 +176,9 @@ public class GameImpl implements Game {
   public void placeCityAt(Position p, City c) {
       cityMap.put(p, c);
   }
+
+  public void setAge(int newAge) {
+      this.age = newAge;
+  }
+
 }
