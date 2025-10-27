@@ -29,6 +29,8 @@ public class TestEpsilonCiv {
         game2 = new GameStubForBattleTesting();
     }
 
+    // OUTCOME TESTS
+
     @Test
     public void defenseWinsHighDice() {
         // Dice at 1 and 6
