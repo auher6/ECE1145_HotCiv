@@ -7,6 +7,10 @@ import hotciv.framework.Unit;
 
 public class AlphaBattleStrategy implements BattleStrategy {
     public boolean battleOutcome(Game game, Position attackP, Position defendP, Unit attackingUnit) {
+        // After 20th round
+        if (game.getAge() > -2000)
+            ((GameImpl)game).incrementPlayerWins(attackingUnit.getOwner());
+
         return true;
     }
 }
