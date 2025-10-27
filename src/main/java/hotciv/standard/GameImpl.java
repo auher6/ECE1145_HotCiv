@@ -106,17 +106,18 @@ public class GameImpl implements Game {
     public boolean moveUnit(Position from, Position to) {
 
         if (actionStrategy.canUnitMove(this, from)) {
+            Unit movingUnit = getUnitAt(from);
+            removeUnitAt(from);
 
             // Check for battle
             if (getUnitAt(to) != null) {
-                boolean outcome = battleStrategy.battleOutcome(this, from, to);
+                boolean outcome = battleStrategy.battleOutcome(this, from, to, movingUnit);
 
                 if (!outcome)
                     return false;
             }
             // Can move
-            Unit moving_unit = getUnitAt(from);
-            unitMap.put(to, moving_unit);
+            unitMap.put(to, movingUnit);
             return true;
         } else
             return false;
@@ -176,4 +177,9 @@ public class GameImpl implements Game {
   public void placeCityAt(Position p, City c) {
       cityMap.put(p, c);
   }
+
+  public void setAge(int newAge) {
+      this.age = newAge;
+  }
+
 }
