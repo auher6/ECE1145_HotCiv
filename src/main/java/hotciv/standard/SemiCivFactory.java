@@ -25,4 +25,14 @@ public class SemiCivFactory implements GameFactory {
     public WinningStrategy createWinningStrategy() {
         return new ZetaWinningStrategy();
     }
+
+    @Override
+    public PopulationStrategy createPopulationStrategy() {
+        return new EtaPopulationStrategy();
+    }
+
+    @Override
+    public WorkForceStrategy createWorkForceStrategy() {
+        return new EtaWorkforceStrategy();
+    }
 }
