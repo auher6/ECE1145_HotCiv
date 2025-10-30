@@ -25,4 +25,14 @@ public class DeltaCivFactory implements GameFactory {
     public WinningStrategy createWinningStrategy() {
         return new AlphaWinningStrategy();
     }
+
+    @Override
+    public PopulationStrategy createPopulationStrategy() {
+        return new AlphaPopulationStrategy();
+    }
+
+    @Override
+    public WorkForceStrategy createWorkForceStrategy() {
+        return new AlphaWorkforceStrategy();
+    }
 }

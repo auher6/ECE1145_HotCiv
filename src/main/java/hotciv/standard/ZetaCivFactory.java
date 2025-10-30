@@ -27,4 +27,14 @@ public class ZetaCivFactory implements GameFactory {
     public BattleStrategy createBattleStrategy() {
         return new AlphaBattleStrategy();
     }
+
+    @Override
+    public PopulationStrategy createPopulationStrategy() {
+        return new AlphaPopulationStrategy();
+    }
+
+    @Override
+    public WorkForceStrategy createWorkForceStrategy() {
+        return new AlphaWorkforceStrategy();
+    }
 }

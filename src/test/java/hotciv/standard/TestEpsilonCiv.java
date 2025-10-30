@@ -265,6 +265,12 @@ public class TestEpsilonCiv {
                     public String getWorkforceFocus() {
                         return null;
                     }
+
+                    public void setSize(int size) {}
+
+                    public int getFoodAmount() { return 0;}
+                    public void addFoodAmount(int food) {}
+                    public void resetFoodAmount() {}
                 };
             }
             return null;

@@ -35,6 +35,19 @@ public class TestZetaCiv {
         @Override public int getTreasury() { return 0; }
         @Override public String getProduction() { return null; }
         @Override public String getWorkforceFocus() { return null; }
+
+        @Override
+        public void setSize(int size) {}
+
+        @Override
+        public int getFoodAmount() {
+            return 0;}
+
+        @Override
+        public void addFoodAmount(int food) {}
+
+        @Override
+        public void resetFoodAmount() {}
     }
 
     @Test

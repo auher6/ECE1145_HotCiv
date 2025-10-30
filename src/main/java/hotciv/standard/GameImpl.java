@@ -49,6 +49,8 @@ public class GameImpl implements Game {
     private MapStrategy mapStrategy;
     private ActionStrategy actionStrategy;
     private BattleStrategy battleStrategy;
+    private PopulationStrategy populationStrategy;
+    private WorkForceStrategy workForceStrategy;
 
     // Default constructor (defaults to alphaCiv)
     //public GameImpl(AlphaCivFactory alphaCivFactory) {
@@ -62,6 +64,8 @@ public class GameImpl implements Game {
         this.mapStrategy = gameFactory.createMapStrategy();
         this.actionStrategy = gameFactory.createActionStrategy();
         this.battleStrategy = gameFactory.createBattleStrategy();
+        this.populationStrategy = gameFactory.createPopulationStrategy();
+        this.workForceStrategy = gameFactory.createWorkForceStrategy();
         //constructBoard();
         this.board = mapStrategy.defineWorld();
         this.unitMap = mapStrategy.defineUnits();
@@ -137,6 +141,7 @@ public class GameImpl implements Game {
 
               // +6 production (treasury) each round
               ((CityImpl)city).setTreasury(city.getTreasury() + 6);
+              populationStrategy.increasePopulation(city);
 
               String prod = city.getProduction();
               int treasury = city.getTreasury();

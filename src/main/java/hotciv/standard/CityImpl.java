@@ -10,6 +10,7 @@ public class CityImpl implements City{
     private int treasury;
     private String production;
     private String workForceFocus;
+    private int foodAmount;
 
     public CityImpl(Player owns)
     {
@@ -25,7 +26,7 @@ public class CityImpl implements City{
     public int getSize() {
         return size;
     }
-
+    public void setSize(int s) { size = s;}
     public int getTreasury() {
         return treasury;
     }
@@ -46,4 +47,8 @@ public class CityImpl implements City{
 
     //Set the workforce focus
     public void setWorkforceFocus(String balance){workForceFocus = balance;}
+
+    public void addFoodAmount(int food){ foodAmount+= food;}
+    public int getFoodAmount(){return foodAmount;}
+    public void resetFoodAmount(){foodAmount = 0;}
 }
