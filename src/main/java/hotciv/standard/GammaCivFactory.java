@@ -28,4 +28,14 @@ public class GammaCivFactory implements GameFactory {
     public WinningStrategy createWinningStrategy() {
         return new BetaWinningStrategy();
     }
+
+    @Override
+    public PopulationStrategy createPopulationStrategy() {
+        return new AlphaPopulationStrategy();
+    }
+
+    @Override
+    public WorkForceStrategy createWorkForceStrategy() {
+        return new AlphaWorkforceStrategy();
+    }
 }
