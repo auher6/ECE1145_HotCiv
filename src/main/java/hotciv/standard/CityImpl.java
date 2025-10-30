@@ -25,6 +25,7 @@ public class CityImpl implements City{
     public int getSize() {
         return size;
     }
+
     public int getTreasury() {
         return treasury;
     }

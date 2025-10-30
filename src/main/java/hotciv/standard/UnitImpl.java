@@ -7,7 +7,7 @@ public class UnitImpl implements Unit{
     //Private variables
     private String unitType;
     private Player owner;
-    private int moveCount;
+    private int moveCount = 0;
     private int attackStrength;
     private int defensiveStrength = 1;
 
@@ -15,6 +15,24 @@ public class UnitImpl implements Unit{
     public UnitImpl( String unit, Player user) {
         unitType = unit;
         owner = user;
+
+        if(unit.equals("archer")){
+            attackStrength = 2;
+            defensiveStrength = 3;
+        }
+        else if(unit.equals("legion")){
+            attackStrength = 4;
+            defensiveStrength = 2;
+        }
+        else if(unit.equals("settler")){
+            attackStrength = 0;
+            defensiveStrength = 3;
+        }
+        else if(unit.equals("ufo")){
+            attackStrength = 1;
+            defensiveStrength = 8;
+        }
+
     }
 
     public String getTypeString() {
@@ -28,6 +46,8 @@ public class UnitImpl implements Unit{
     public int getMoveCount() {
         return moveCount;
     }
+
+    public void incrementMoveCount() { moveCount++; }
 
     public int getDefensiveStrength() {
         return defensiveStrength;

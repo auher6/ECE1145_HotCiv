@@ -118,6 +118,7 @@ public class GameImpl implements Game {
             }
             // Can move
             unitMap.put(to, movingUnit);
+            ((UnitImpl)movingUnit).incrementMoveCount();
             return true;
         } else
             return false;
@@ -178,8 +179,11 @@ public class GameImpl implements Game {
       cityMap.put(p, c);
   }
 
+  public void removeCityAt(Position p) { cityMap.remove(p); }
+
   public void setAge(int newAge) {
       this.age = newAge;
   }
 
+  public void editBoard(Position p, Tile t){ board.put(p, t); }
 }
