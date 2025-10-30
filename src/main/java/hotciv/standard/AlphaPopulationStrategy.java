@@ -1,0 +1,11 @@
+package hotciv.standard;
+
+import hotciv.framework.City;
+import hotciv.framework.PopulationStrategy;
+
+public class AlphaPopulationStrategy implements PopulationStrategy {
+    @Override
+    public void increasePopulation(City c) {
+        c.setSize(1);
+    }
+}

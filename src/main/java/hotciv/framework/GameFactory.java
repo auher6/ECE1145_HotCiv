@@ -6,4 +6,6 @@ public interface GameFactory {
     BattleStrategy createBattleStrategy();
     MapStrategy  createMapStrategy();
     WinningStrategy createWinningStrategy();
+    PopulationStrategy createPopulationStrategy();
+    WorkForceStrategy createWorkForceStrategy();
 }
