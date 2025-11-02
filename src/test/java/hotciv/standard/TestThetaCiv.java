@@ -65,7 +65,7 @@ public class TestThetaCiv {
     @Test
     public void ufoChangeTerrain(){
         // Place a UFO on a forest tile
-        Position forestPos = new Position(0, 0);
+        Position forestPos = new Position(5, 5);
         // Assuming the map has a forest at (0,0) or we need to set it up
         // You may need to adjust this based on your ThetaCivFactory map setup
 

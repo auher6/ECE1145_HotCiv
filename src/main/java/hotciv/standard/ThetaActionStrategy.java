@@ -27,7 +27,7 @@ public class ThetaActionStrategy implements ActionStrategy {
                 // Convert forest to plains
                 ((GameImpl)game).editBoard(p, new TileImpl(GameConstants.PLAINS));
             }
-            else if (city != null && city.getSize() > 1) {
+            if (city != null && city.getSize() > 1) {
                 ((CityImpl)city).setSize(city.getSize() - 1);
             }
             else if (city != null && city.getSize() == 1) {
