@@ -108,9 +108,22 @@ public class GameImpl implements Game {
   }
   public int getAge() { return age; }
     public boolean moveUnit(Position from, Position to) {
+        Unit movingUnit = getUnitAt(from);
+        Tile destinationTile = getTileAt(to);
 
-        if (actionStrategy.canUnitMove(this, from)) {
-            Unit movingUnit = getUnitAt(from);
+        boolean isPassable = true;
+        if (destinationTile != null && movingUnit != null) {
+            String tileType = destinationTile.getTypeString();
+            String unitType = movingUnit.getTypeString();
+
+            if (!unitType.equals(GameConstants.UFO)) {
+                if (tileType.equals(GameConstants.OCEANS) || tileType.equals(GameConstants.MOUNTAINS)) {
+                    isPassable = false;
+                }
+            }
+        }
+
+        if (actionStrategy.canUnitMove(this, from) && isPassable) {
             removeUnitAt(from);
 
             // Check for battle
@@ -161,6 +174,17 @@ public class GameImpl implements Game {
                   ((CityImpl)city).setTreasury(treasury - 30);
                   unitMap.put(pos, new UnitImpl(GameConstants.SETTLER, city.getOwner()));
               }
+              else if ("ufo".equals(prod) && treasury >= 60 && tileFree) {
+                  ((CityImpl)city).setTreasury(treasury - 60);
+                  unitMap.put(pos, new UnitImpl(GameConstants.UFO, city.getOwner()));
+              }
+          }
+
+          for(Map.Entry<Position, Unit> e : unitMap.entrySet()){
+              Position p = e.getKey();
+              Unit u = e.getValue();
+
+              ((UnitImpl)u).resetMoveCount();
           }
       }
   }

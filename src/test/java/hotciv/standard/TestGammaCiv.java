@@ -93,7 +93,7 @@ public class TestGammaCiv {
         Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
         ((GameImpl)game).placeUnitAt(p, redArcher);
 
-        assertTrue("Archer Can Move", game.moveUnit(p, new Position(11, 11)));
+        assertTrue("Archer Can Move", game.moveUnit(p, new Position(10, 11)));
     }
 
     @Test
@@ -115,7 +115,7 @@ public class TestGammaCiv {
         game.performUnitActionAt(p);
         game.performUnitActionAt(p);
 
-        assertTrue("Archer Can Move After Double Action", game.moveUnit(p, new Position(11, 11)));
+        assertTrue("Archer Can Move After Double Action", game.moveUnit(p, new Position(10, 11)));
     }
 
 }

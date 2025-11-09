@@ -121,4 +121,119 @@ public class TestThetaCiv {
         assertThat(secondMove, is(true));
         assertThat(game.getUnitAt(thirdPos), is(notNullValue()));
     }
+
+    // Iteration 7 ThetaCiv Tests
+    @Test
+    public void troopsMoveOnceMultipleTurns(){
+        // Place a regular unit (legion)
+        Position startPos = new Position(2, 2);
+        Position secondPos = new Position(2, 3);
+        Position thirdPos = new Position(2, 4);
+        Unit legion = new UnitImpl(GameConstants.LEGION, Player.RED);
+        game.placeUnitAt(startPos, legion);
+
+        boolean firstMove = game.moveUnit(startPos, secondPos);
+        assertThat(firstMove, is(true));
+        assertThat(game.getUnitAt(secondPos), is(notNullValue()));
+
+        boolean secondMove = game.moveUnit(secondPos, thirdPos);
+        assertThat(secondMove, is(false));
+
+        game.endOfTurn();
+        game.endOfTurn();
+
+        boolean thirdMove = game.moveUnit(secondPos, thirdPos);
+        assertThat(thirdMove, is(true));
+        assertThat(game.getUnitAt(thirdPos), is(notNullValue()));
+    }
+
+    @Test
+    public void ufoMoveTwiceMultipleTurns(){
+        Position startPos = new Position(2, 2);
+        Position secondPos = new Position(2, 3);
+        Position thirdPos = new Position(2, 4);
+        Position fourthPos = new Position(2, 5);
+        Position fifthPos = new Position(2, 6);
+
+        Unit ufo = new UnitImpl(GameConstants.UFO, Player.RED);
+        game.placeUnitAt(startPos, ufo);
+
+        boolean firstMove = game.moveUnit(startPos, secondPos);
+        assertThat(firstMove, is(true));
+
+        boolean secondMove = game.moveUnit(secondPos, thirdPos);
+        assertThat(secondMove, is(true));
+        assertThat(game.getUnitAt(thirdPos), is(notNullValue()));
+
+        game.endOfTurn();
+        game.endOfTurn();
+
+        boolean thirdMove = game.moveUnit(thirdPos, fourthPos);
+        assertThat(thirdMove, is(true));
+
+        boolean fourthMove = game.moveUnit(fourthPos, fifthPos);
+        assertThat(fourthMove, is(true));
+        assertThat(game.getUnitAt(fifthPos), is(notNullValue()));
+    }
+
+    @Test
+    public void ufoProducesAt60Production(){
+        Position cityPos = new Position(5, 5);
+        City city = new CityImpl(Player.RED);
+        ((CityImpl)city).setProduction(GameConstants.UFO);
+        ((CityImpl)city).setTreasury(60);
+        game.placeCityAt(cityPos, city);
+
+        assertThat(game.getUnitAt(cityPos), is(nullValue()));
+
+        game.endOfTurn();
+        game.endOfTurn();
+
+        assertThat(game.getUnitAt(cityPos), is(notNullValue()));
+        assertThat(game.getUnitAt(cityPos).getTypeString(), is(GameConstants.UFO));
+        assertThat(game.getCityAt(cityPos).getTreasury(), is(6)); // 60 - 60 + 6 from turn
+    }
+
+    @Test
+    public void troopsDontMoveOverMountainOrOcean(){
+        Position archerPos = new Position(3, 3);
+        Position mountainPos = new Position(3, 4);
+        Position oceanPos = new Position(3, 5);
+
+        game.editBoard(mountainPos, new TileImpl(GameConstants.MOUNTAINS));
+        game.editBoard(oceanPos, new TileImpl(GameConstants.OCEANS));
+
+        Unit archer = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        game.placeUnitAt(archerPos, archer);
+
+        boolean moveToMountain = game.moveUnit(archerPos, mountainPos);
+        assertThat(moveToMountain, is(false));
+        assertThat(game.getUnitAt(archerPos), is(notNullValue()));
+
+        boolean moveToOcean = game.moveUnit(archerPos, oceanPos);
+        assertThat(moveToOcean, is(false));
+        assertThat(game.getUnitAt(archerPos), is(notNullValue()));
+    }
+
+    @Test
+    public void ufoMoveOverMountainOrOcean(){
+        Position ufoPos = new Position(3, 3);
+        Position mountainPos = new Position(3, 4);
+        Position oceanPos = new Position(3, 5);
+
+        game.editBoard(mountainPos, new TileImpl(GameConstants.MOUNTAINS));
+        game.editBoard(oceanPos, new TileImpl(GameConstants.OCEANS));
+
+        Unit ufo = new UnitImpl(GameConstants.UFO, Player.RED);
+        game.placeUnitAt(ufoPos, ufo);
+
+        boolean moveToMountain = game.moveUnit(ufoPos, mountainPos);
+        assertThat(moveToMountain, is(true));
+        assertThat(game.getUnitAt(mountainPos), is(notNullValue()));
+
+        boolean moveToOcean = game.moveUnit(mountainPos, oceanPos);
+        assertThat(moveToOcean, is(true));
+        assertThat(game.getUnitAt(oceanPos), is(notNullValue()));
+        assertThat(game.getUnitAt(oceanPos).getTypeString(), is(GameConstants.UFO));
+    }
 }

@@ -49,6 +49,8 @@ public class UnitImpl implements Unit{
 
     public void incrementMoveCount() { moveCount++; }
 
+    public void resetMoveCount() { moveCount = 0; }
+
     public int getDefensiveStrength() {
         return defensiveStrength;
     }

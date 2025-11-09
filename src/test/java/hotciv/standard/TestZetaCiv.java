@@ -168,20 +168,21 @@ public class TestZetaCiv {
     @Test
     public void blueWinsThreeBattlesAfter2000BCGivesBlueWinner() {
         game.setAge(-1900);
+
         // First battle
-        game.placeUnitAt(new Position(0,0), new UnitImpl(GameConstants.ARCHER, Player.RED));
-        game.placeUnitAt(new Position(0,1), new UnitImpl(GameConstants.ARCHER, Player.BLUE));
-        game.moveUnit(new Position(0,1), new Position(0,0));
+        game.placeUnitAt(new Position(10,10), new UnitImpl(GameConstants.ARCHER, Player.RED));
+        game.placeUnitAt(new Position(10,11), new UnitImpl(GameConstants.ARCHER, Player.BLUE));
+        game.moveUnit(new Position(10,11), new Position(10,10));
 
         // Second battle
-        game.placeUnitAt(new Position(1,0), new UnitImpl(GameConstants.ARCHER, Player.RED));
-        game.placeUnitAt(new Position(1,1), new UnitImpl(GameConstants.ARCHER, Player.BLUE));
-        game.moveUnit(new Position(1,1), new Position(1,0));
+        game.placeUnitAt(new Position(11,10), new UnitImpl(GameConstants.ARCHER, Player.RED));
+        game.placeUnitAt(new Position(11,11), new UnitImpl(GameConstants.ARCHER, Player.BLUE));
+        game.moveUnit(new Position(11,11), new Position(11,10));
 
         // Third battle
-        game.placeUnitAt(new Position(2,0), new UnitImpl(GameConstants.ARCHER, Player.RED));
-        game.placeUnitAt(new Position(2,1), new UnitImpl(GameConstants.ARCHER, Player.BLUE));
-        game.moveUnit(new Position(2,1), new Position(2,0));
+        game.placeUnitAt(new Position(12,10), new UnitImpl(GameConstants.ARCHER, Player.RED));
+        game.placeUnitAt(new Position(12,11), new UnitImpl(GameConstants.ARCHER, Player.BLUE));
+        game.moveUnit(new Position(12,11), new Position(12,10));
 
         Player winner = winStrat.getWinner(game);
         assertEquals("BLUE wins after 3 victories", Player.BLUE, winner);
