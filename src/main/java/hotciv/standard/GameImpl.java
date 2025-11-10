@@ -143,6 +143,10 @@ public class GameImpl implements Game {
         if (from_unit == null)
                 return false;
 
+        // Check moveCount
+        if (from_unit.getMoveCount() == 0)
+            return false;
+
         if (actionStrategy.canUnitMove(this, from) ) {
             removeUnitAt(from);
 
@@ -155,7 +159,7 @@ public class GameImpl implements Game {
             }
             // Can move
             unitMap.put(to, movingUnit);
-            ((UnitImpl)movingUnit).incrementMoveCount();
+            ((UnitImpl)movingUnit).decrementMoveCount();
             return true;
         } else
             return false;

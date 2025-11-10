@@ -138,7 +138,30 @@ public class TestMoveUnit {
         Position from = new Position(8,8);
         Position to = new Position(7,8);
         ((GameImpl)game).placeUnitAt(from, blueLegion);
-        assertTrue("Unit is at to", game.moveUnit(from, to));
+        assertTrue("Unit is at From", game.moveUnit(from, to));
+    }
+
+    // Unit has moves
+    @Test
+    public void UnitHasNoMoves() {
+        Unit blueArcher = new UnitImpl(GameConstants.ARCHER, Player.BLUE);
+        Position from = new Position(12,12);
+        Position to = new Position(11,12);
+        ((GameImpl)game).placeUnitAt(from, blueArcher);
+        assertTrue("Unit moves once", game.moveUnit(from, to));
+        assertFalse("Unit can't move again", game.moveUnit(to, from));
+    }
+
+    @Test
+    public void UnitHasMoves() {
+        Unit blueArcher = new UnitImpl(GameConstants.ARCHER, Player.BLUE);
+        Position from = new Position(12,12);
+        Position to = new Position(11,12);
+        ((GameImpl)game).placeUnitAt(from, blueArcher);
+        assertTrue("Unit moves once", game.moveUnit(from, to));
+        game.endOfTurn();
+        game.endOfTurn();
+        assertTrue("Unit can move again", game.moveUnit(to, from));
     }
 
 }

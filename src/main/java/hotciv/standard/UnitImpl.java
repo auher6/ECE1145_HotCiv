@@ -7,7 +7,7 @@ public class UnitImpl implements Unit{
     //Private variables
     private String unitType;
     private Player owner;
-    private int moveCount = 0;
+    private int moveCount = 1;
     private int attackStrength;
     private int defensiveStrength = 1;
 
@@ -31,6 +31,7 @@ public class UnitImpl implements Unit{
         else if(unit.equals("ufo")){
             attackStrength = 1;
             defensiveStrength = 8;
+            moveCount = 2;
         }
 
     }
@@ -47,9 +48,14 @@ public class UnitImpl implements Unit{
         return moveCount;
     }
 
-    public void incrementMoveCount() { moveCount++; }
+    public void decrementMoveCount() { moveCount--; }
 
-    public void resetMoveCount() { moveCount = 0; }
+    public void resetMoveCount() {
+        if (unitType.equals(GameConstants.UFO))
+            moveCount = 2;
+        else
+            moveCount = 1;
+    }
 
     public int getDefensiveStrength() {
         return defensiveStrength;
