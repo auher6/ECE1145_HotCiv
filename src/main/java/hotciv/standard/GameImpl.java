@@ -133,6 +133,12 @@ public class GameImpl implements Game {
         if (to.getColumn() > 15 || to.getRow() > 15)
             return false;
 
+        // Check Distance
+        int x_dist = Math.abs(to.getColumn() - from.getColumn());
+        int y_dist = Math.abs(to.getRow() - from.getRow());
+        if (x_dist > 1 || y_dist > 1)
+            return false;
+
         if (actionStrategy.canUnitMove(this, from) ) {
             removeUnitAt(from);
 

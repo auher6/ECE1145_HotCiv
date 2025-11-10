@@ -68,6 +68,7 @@ public class TestMoveUnit {
         assertTrue("Passable Tile at 0,1 (Hills)", game.moveUnit(from, to));
     }
 
+    // Borders
     @Test
     public void MovingBeyondBorder() {
         Unit blueSettler = new UnitImpl(GameConstants.SETTLER, Player.BLUE);
@@ -85,5 +86,43 @@ public class TestMoveUnit {
         ((GameImpl)game).placeUnitAt(from, blueSettler);
         assertTrue("Moving in border", game.moveUnit(from, to));
     }
+
+    // Distance
+    @Test
+    public void DistanceOver1() {
+        Unit redLegion = new UnitImpl(GameConstants.LEGION, Player.RED);
+        Position from = new Position(10,10);
+        Position to = new Position(10,12);
+        ((GameImpl)game).placeUnitAt(from, redLegion);
+        assertFalse("Distance over 1", game.moveUnit(from, to));
+    }
+
+    @Test
+    public void DistanceIs0() {
+        Unit redLegion = new UnitImpl(GameConstants.LEGION, Player.RED);
+        Position from = new Position(10,10);
+        Position to = new Position(10,10);
+        ((GameImpl)game).placeUnitAt(from, redLegion);
+        assertFalse("Distance is 0", game.moveUnit(from, to));
+    }
+
+    @Test
+    public void DistanceIs1() {
+        Unit redLegion = new UnitImpl(GameConstants.LEGION, Player.RED);
+        Position from = new Position(10,10);
+        Position to = new Position(11,11);
+        ((GameImpl)game).placeUnitAt(from, redLegion);
+        assertTrue("Distance is 1", game.moveUnit(from, to));
+    }
+
+    @Test
+    public void DistanceIsNegative1() {
+        Unit redLegion = new UnitImpl(GameConstants.LEGION, Player.RED);
+        Position from = new Position(10,10);
+        Position to = new Position(9,9);
+        ((GameImpl)game).placeUnitAt(from, redLegion);
+        assertTrue("Distance is -1", game.moveUnit(from, to));
+    }
+
 
 }
