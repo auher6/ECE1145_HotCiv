@@ -132,12 +132,13 @@ public class TestMoveUnit {
         assertFalse("No Unit at From", game.moveUnit(from, to));
     }
 
+    @Test
     public void UnitAtFrom() {
         Unit blueLegion = new UnitImpl(GameConstants.LEGION, Player.BLUE);
         Position from = new Position(8,8);
         Position to = new Position(7,8);
-        ((GameImpl)game).placeUnitAt(to, blueLegion);
-        assertFalse("Unit is at to", game.moveUnit(from, to));
+        ((GameImpl)game).placeUnitAt(from, blueLegion);
+        assertTrue("Unit is at to", game.moveUnit(from, to));
     }
 
 }
