@@ -139,6 +139,10 @@ public class GameImpl implements Game {
         if (x_dist > 1 || y_dist > 1)
             return false;
 
+        // Check for from unit
+        if (from_unit == null)
+                return false;
+
         if (actionStrategy.canUnitMove(this, from) ) {
             removeUnitAt(from);
 
