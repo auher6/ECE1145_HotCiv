@@ -19,6 +19,7 @@ public class TestMoveUnit {
     }
 
 
+    // Stacking
     @Test
     public void UnitAtToTile() {
         Unit redLegion = new UnitImpl(GameConstants.LEGION, Player.RED);
@@ -29,6 +30,7 @@ public class TestMoveUnit {
         ((GameImpl)game).placeUnitAt(from, redArcher);
         assertFalse("Unit is at to", game.moveUnit(from, to));
     }
+
     @Test
     public void NoUnitAtToTile() {
         Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
@@ -36,6 +38,34 @@ public class TestMoveUnit {
         Position to = new Position(7,8);
         ((GameImpl)game).placeUnitAt(from, redArcher);
         assertTrue("No Unit at to", game.moveUnit(from, to));
+    }
+
+    // Terrain Type
+    @Test
+    public void TileIsMountain() {
+        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        Position from = new Position(2,1);
+        Position to = new Position(2,2);
+        ((GameImpl)game).placeUnitAt(from, redArcher);
+        assertFalse("Mountain at 2,2", game.moveUnit(from, to));
+    }
+
+    @Test
+    public void TileIsOcean() {
+        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        Position from = new Position(0,0);
+        Position to = new Position(1,0);
+        ((GameImpl)game).placeUnitAt(from, redArcher);
+        assertFalse("Ocean at 1, 0", game.moveUnit(from, to));
+    }
+
+    @Test
+    public void TileIsPassable() {
+        Unit redArcher = new UnitImpl(GameConstants.ARCHER, Player.RED);
+        Position from = new Position(0,0);
+        Position to = new Position(0,1);
+        ((GameImpl)game).placeUnitAt(from, redArcher);
+        assertTrue("Passable Tile at 0,1 (Hills)", game.moveUnit(from, to));
     }
 
 }
