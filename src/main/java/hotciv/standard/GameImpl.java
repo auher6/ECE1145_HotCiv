@@ -118,12 +118,18 @@ public class GameImpl implements Game {
 
             if (!unitType.equals(GameConstants.UFO)) {
                 if (tileType.equals(GameConstants.OCEANS) || tileType.equals(GameConstants.MOUNTAINS)) {
-                    isPassable = false;
+                    return false;
                 }
             }
         }
 
-        if (actionStrategy.canUnitMove(this, from) && isPassable) {
+        // Check to tile
+        Unit to_unit = unitMap.get(to);
+        Unit from_unit = unitMap.get(from);
+        if (to_unit != null && (to_unit.getOwner() == from_unit.getOwner()))
+            return false;
+
+        if (actionStrategy.canUnitMove(this, from) ) {
             removeUnitAt(from);
 
             // Check for battle
