@@ -129,6 +129,10 @@ public class GameImpl implements Game {
         if (to_unit != null && (to_unit.getOwner() == from_unit.getOwner()))
             return false;
 
+        // Checking Border
+        if (to.getColumn() > 15 || to.getRow() > 15)
+            return false;
+
         if (actionStrategy.canUnitMove(this, from) ) {
             removeUnitAt(from);
 

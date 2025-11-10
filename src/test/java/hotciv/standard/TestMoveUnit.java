@@ -68,4 +68,22 @@ public class TestMoveUnit {
         assertTrue("Passable Tile at 0,1 (Hills)", game.moveUnit(from, to));
     }
 
+    @Test
+    public void MovingBeyondBorder() {
+        Unit blueSettler = new UnitImpl(GameConstants.SETTLER, Player.BLUE);
+        Position from = new Position(15,15);
+        Position to = new Position(15,16);
+        ((GameImpl)game).placeUnitAt(from, blueSettler);
+        assertFalse("Moving out of border", game.moveUnit(from, to));
+    }
+
+    @Test
+    public void MovingInsideBorder() {
+        Unit blueSettler = new UnitImpl(GameConstants.SETTLER, Player.BLUE);
+        Position from = new Position(15,15);
+        Position to = new Position(15,14);
+        ((GameImpl)game).placeUnitAt(from, blueSettler);
+        assertTrue("Moving in border", game.moveUnit(from, to));
+    }
+
 }
