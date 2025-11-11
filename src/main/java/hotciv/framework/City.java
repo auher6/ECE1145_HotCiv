@@ -72,9 +72,4 @@ public interface City {
      */
     public String getWorkforceFocus();
 
-    public void setSize(int size);
-    public int getFoodAmount();
-
-    public void addFoodAmount(int food);
-    public void resetFoodAmount();
 }

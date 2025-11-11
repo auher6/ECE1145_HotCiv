@@ -9,9 +9,9 @@ public class EtaPopulationStrategy implements PopulationStrategy {
     public void increasePopulation(City c) {
         int currentPopulation = c.getSize();
 
-        if ((c.getFoodAmount() >= (5 + (currentPopulation * 3)) && currentPopulation <= 8)) {
-            c.setSize(currentPopulation + 1);
-            c.resetFoodAmount();
+        if ((((CityImpl)c).getFoodAmount() >= (5 + (currentPopulation * 3)) && currentPopulation <= 8)) {
+            ((CityImpl)c).setSize(currentPopulation + 1);
+            ((CityImpl)c).resetFoodAmount();
         }
     }
 }

@@ -6,6 +6,6 @@ import hotciv.framework.PopulationStrategy;
 public class AlphaPopulationStrategy implements PopulationStrategy {
     @Override
     public void increasePopulation(City c) {
-        c.setSize(1);
+        ((CityImpl)c).setSize(1);
     }
 }
