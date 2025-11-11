@@ -59,7 +59,7 @@ public class EtaWorkforceStrategy implements WorkForceStrategy {
     }
 
     //Uses set values for tile food production
-    private static int getFoodForTile(Tile t) {
+    public static int getFoodForTile(Tile t) {
         return switch (t.getTypeString()) {
             case GameConstants.PLAINS -> 3;
             case GameConstants.OCEANS -> 1;
@@ -68,7 +68,7 @@ public class EtaWorkforceStrategy implements WorkForceStrategy {
     }
 
     //Uses set values for tile population production
-    private static int getProductionForTile(Tile t) {
+    public static int getProductionForTile(Tile t) {
         return switch (t.getTypeString()) {
             case GameConstants.FOREST -> 3;
             case GameConstants.MOUNTAINS -> 1;
