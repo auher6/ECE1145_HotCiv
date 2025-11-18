@@ -217,7 +217,17 @@ public class GameImpl implements Game {
   public void performUnitActionAt( Position p ) {
     actionStrategy.performUnitAction(this, p);
 
-  };
+  }
+
+    public void addObserver(GameObserver observer) {
+
+    }
+
+    public void setTileFocus(Position position) {
+
+    }
+
+    ;
 
     //Utilized to place a unit at a specific position
   public void placeUnitAt(Position p, Unit n) {
