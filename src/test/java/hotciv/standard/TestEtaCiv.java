@@ -128,7 +128,7 @@ public class TestEtaCiv {
 
     //Test the strategy for a focus on population
     @Test
-    public void populationProductionFocus()
+    public void productionFocus()
     {
         //Alpha Map configuration
         Position cityPos = new Position(1, 1);
