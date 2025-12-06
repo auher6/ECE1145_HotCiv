@@ -84,7 +84,31 @@ class UpdateTool extends NullTool {
       break;
     }
       // TODO: Add more state changes for other things to test
-    default: {
+        case 5:{
+            editor.showStatus("State change: Move blue legion to (3,3)");
+            game.moveUnit(new Position(3,2), new Position(3,3));
+            break;
+        }
+        case 6:{
+            editor.showStatus("State change: Inspect red city at (7,7)");
+            game.setTileFocus(new Position(7,7));
+            break;
+        }
+        case 7:{
+            editor.showStatus("State change: Inspect blue city at (4,1)");
+            game.setTileFocus(new Position(4,1));
+            break;
+        }
+        case 8: {
+            editor.showStatus("Inspecting UFO at (6,4)");
+            game.setTileFocus(new Position(6,4));
+            break;
+        }
+        case 9: {
+            editor.showStatus("Winner is: " + game.getWinner());
+            break;
+        }
+        default: {
       editor.showStatus("No more changes in my list...");
     }
     }

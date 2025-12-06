@@ -1,5 +1,7 @@
 package hotciv.standard;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import hotciv.framework.*;
@@ -44,6 +46,10 @@ public class GameImpl implements Game {
     private Map<Position, Unit> unitMap = new HashMap<>();
     private Map<Position, City> cityMap = new HashMap<>();
 
+    //Array list
+    private List<GameObserver> observers = new ArrayList<>();
+
+    //Different strategies
     private AgingStrategy agingStrategy;
     private WinningStrategy winningStrategy;
     private MapStrategy mapStrategy;
@@ -160,10 +166,14 @@ public class GameImpl implements Game {
             // Can move
             unitMap.put(to, movingUnit);
             ((UnitImpl)movingUnit).decrementMoveCount();
+            //Observer notification
+            notifyWorldChangedAt(from);
+            notifyWorldChangedAt(to);
             return true;
         } else
             return false;
     }
+
   public void endOfTurn() {
         //Switch the player turn
       if(playerInTurn == Player.RED)
@@ -189,18 +199,22 @@ public class GameImpl implements Game {
               if ("archer".equals(prod) && treasury >= 10 && tileFree) {
                   ((CityImpl)city).setTreasury(treasury - 10);
                   unitMap.put(pos, new UnitImpl(GameConstants.ARCHER, city.getOwner()));
+                  notifyWorldChangedAt(pos);
               }
               else if ("legion".equals(prod) && treasury >= 15 && tileFree) {
                   ((CityImpl)city).setTreasury(treasury - 15);
                   unitMap.put(pos, new UnitImpl(GameConstants.LEGION, city.getOwner()));
+                  notifyWorldChangedAt(pos);
               }
               else if ("settler".equals(prod) && treasury >= 30 && tileFree) {
                   ((CityImpl)city).setTreasury(treasury - 30);
                   unitMap.put(pos, new UnitImpl(GameConstants.SETTLER, city.getOwner()));
+                  notifyWorldChangedAt(pos);
               }
               else if ("ufo".equals(prod) && treasury >= 60 && tileFree) {
                   ((CityImpl)city).setTreasury(treasury - 60);
                   unitMap.put(pos, new UnitImpl(GameConstants.UFO, city.getOwner()));
+                  notifyWorldChangedAt(pos);
               }
           }
 
@@ -211,42 +225,66 @@ public class GameImpl implements Game {
               ((UnitImpl)u).resetMoveCount();
           }
       }
+      //Observer notification
+      notifyTurnEnds();
   }
   public void changeWorkForceFocusInCityAt( Position p, String balance ) {((CityImpl)getCityAt(p)).setWorkforceFocus(balance);}
   public void changeProductionInCityAt( Position p, String unitType ) {((CityImpl)getCityAt(p)).setProduction(unitType);}
   public void performUnitActionAt( Position p ) {
     actionStrategy.performUnitAction(this, p);
+    notifyWorldChangedAt(p);
 
   }
 
-    public void addObserver(GameObserver observer) {
+  //Add a new observer our list for the game
+  public void addObserver(GameObserver observer) {observers.add(observer);}
 
-    }
+  //Notify observers when a focus is changed
+  public void setTileFocus(Position position){notifyTileFocusChangedAt(position);}
 
-    public void setTileFocus(Position position) {
-
-    }
-
-    ;
 
     //Utilized to place a unit at a specific position
   public void placeUnitAt(Position p, Unit n) {
         unitMap.put(p, n);
+        notifyWorldChangedAt(p);
   }
 
   public void removeUnitAt(Position p) {
       unitMap.remove(p);
+      notifyWorldChangedAt(p);
   }
 
   public void placeCityAt(Position p, City c) {
       cityMap.put(p, c);
+      notifyWorldChangedAt(p);
   }
 
-  public void removeCityAt(Position p) { cityMap.remove(p); }
+  public void removeCityAt(Position p) { cityMap.remove(p);
+      notifyWorldChangedAt(p);}
 
   public void setAge(int newAge) {
       this.age = newAge;
   }
 
-  public void editBoard(Position p, Tile t){ board.put(p, t); }
-}
+  public void editBoard(Position p, Tile t) {
+        board.put(p, t);
+  }
+
+  private void notifyWorldChangedAt(Position p) {
+     for (GameObserver o : observers) {
+         o.worldChangedAt(p);
+     }
+  }
+
+  private void notifyTurnEnds() {
+     for (GameObserver o : observers) {
+          o.turnEnds(playerInTurn, age);
+     }
+  }
+
+ private void notifyTileFocusChangedAt(Position p) {
+     for (GameObserver o : observers) {
+          o.tileFocusChangedAt(p);
+        }
+    }
+ }

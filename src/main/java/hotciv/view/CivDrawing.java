@@ -49,6 +49,7 @@ public class CivDrawing
   protected Drawing delegate;
   /** store all moveable figures visible in this drawing = units */
   protected Map<Unit,UnitFigure> unitFigureMap;
+  protected Map<City, CityFigure> cityFigureMap;
 
   /** the Game instance that this CivDrawing is going to render units
    * from */
@@ -59,6 +60,7 @@ public class CivDrawing
     this.delegate = new StandardDrawing();
     this.game = game;
     this.unitFigureMap = new HashMap<>();
+    this.cityFigureMap = new HashMap<>();
 
     // register this unit drawing as listener to any game state
     // changes...
@@ -66,6 +68,7 @@ public class CivDrawing
     // ... and build up the set of figures associated with
     // units in the game.
     defineUnitMap();
+    defineCityMap();
     // and the set of 'icons' in the status panel
     defineIcons();
   }
@@ -121,7 +124,46 @@ public class CivDrawing
     }
   }
 
-  /** remove all unit figures in this
+  private void defineCityMap() {
+      clearSelection();
+      removeAllCityFigures();
+
+      // iterate world, and create a cty figure for
+      // each city in the game world, as well as
+      // create an association between the city and
+      // the cityFigure in 'cityFigureMap'.
+      Position p;
+      for ( int r = 0; r < GameConstants.WORLDSIZE; r++ ) {
+          for ( int c = 0; c < GameConstants.WORLDSIZE; c++ ) {
+              p = new Position(r,c);
+              City city = game.getCityAt(p);
+              if ( city != null ) {
+                  // convert the unit's Position to (x,y) coordinates
+                  Point point = new Point( GfxConstants.getXFromColumn(p.getColumn()),
+                          GfxConstants.getYFromRow(p.getRow()) );
+                  CityFigure cityFigure =
+                          new CityFigure( city, point);
+                  cityFigure.addFigureChangeListener(this);
+                  cityFigureMap.put(city, cityFigure);
+
+                  // also insert in delegate list as it is
+                  // this list that is iterated by the
+                  // graphics rendering algorithms
+                  delegate.add(cityFigure);
+              }
+          }
+      }
+  }
+
+  protected void removeAllCityFigures() {
+      for (City c : cityFigureMap.keySet()) {
+          CityFigure cf = cityFigureMap.get(c);
+          delegate.remove(cf);
+      }
+      cityFigureMap.clear();
+  }
+
+    /** remove all unit figures in this
    * drawing, and reset the map (unit->unitfigure).
    * It is important to actually remove the figures
    * as it forces a graphical redraw of the screen
@@ -136,43 +178,96 @@ public class CivDrawing
   }
 
   protected ImageFigure turnShieldIcon;
+  protected TextFigure ageText;
+  protected ImageFigure unitShieldIcon;
+  protected ImageFigure cityShieldIcon;
+  protected ImageFigure productionIcon;
+  protected ImageFigure workforceIcon;
+  protected TextFigure moveText;
+  protected ImageFigure refreshIcon;
+
   protected void defineIcons() {
     // TODO: Further development to include rest of figures needed
     turnShieldIcon = 
       new ImageFigure( "redshield",
                        new Point( GfxConstants.TURN_SHIELD_X,
-                                  GfxConstants.TURN_SHIELD_Y ) ); 
+                                  GfxConstants.TURN_SHIELD_Y ) );
+    ageText = new TextFigure("4000 BC", new Point(GfxConstants.AGE_TEXT_X, GfxConstants.AGE_TEXT_Y));
+    unitShieldIcon = new ImageFigure(GfxConstants.NOTHING, new Point(GfxConstants.UNIT_SHIELD_X, GfxConstants.UNIT_SHIELD_Y));
+    cityShieldIcon = new ImageFigure(GfxConstants.NOTHING, new Point(GfxConstants.CITY_SHIELD_X,GfxConstants.CITY_SHIELD_Y ));
+    productionIcon = new ImageFigure(GfxConstants.NOTHING, new Point(GfxConstants.CITY_PRODUCTION_X,GfxConstants.CITY_PRODUCTION_Y));
+    workforceIcon = new ImageFigure(GfxConstants.NOTHING, new Point(GfxConstants.WORKFORCEFOCUS_X, GfxConstants.WORKFORCEFOCUS_Y));
+    moveText = new TextFigure("", new Point(GfxConstants.UNIT_COUNT_X, GfxConstants.UNIT_COUNT_Y));
+    refreshIcon = new ImageFigure(GfxConstants.REFRESH_BUTTON, new Point(GfxConstants.REFRESH_BUTTON_X, GfxConstants.REFRESH_BUTTON_Y));
+
     // insert in delegate figure list to ensure graphical
     // rendering.
     delegate.add(turnShieldIcon);
+    delegate.add(ageText);
+    delegate.add(unitShieldIcon);
+    delegate.add(cityShieldIcon);
+    delegate.add(productionIcon);
+    delegate.add(workforceIcon);
+    delegate.add(moveText);
+    delegate.add(refreshIcon);
+
   }
  
   // === Observer Methods ===
 
   public void worldChangedAt(Position pos) {
-    // TODO: Remove system.out debugging output
-    System.out.println( "CivDrawing: world changes at "+pos);
+    //System.out.println( "CivDrawing: world changes at "+pos);
     // this is a really brute-force algorithm: destroy
     // all known units and build up the entire set again
     defineUnitMap();
-
-    // TODO: Cities may change on position as well
+    defineCityMap();
   }
 
   public void turnEnds(Player nextPlayer, int age) {
-    // TODO: Remove system.out debugging output
-    System.out.println( "CivDrawing: turnEnds at "+age+", next is "+nextPlayer );
+    // System.out.println( "CivDrawing: turnEnds at "+age+", next is "+nextPlayer );
     String playername = "red";
     if ( nextPlayer == Player.BLUE ) { playername = "blue"; }
     turnShieldIcon.set( playername+"shield",
                         new Point( GfxConstants.TURN_SHIELD_X,
                                    GfxConstants.TURN_SHIELD_Y ) );
-    // TODO: Age output pending
+    if (age < 0) {
+        ageText.setText(Math.abs(age) + " BC");
+    } else {
+        ageText.setText(Math.abs(age) + " AD");
+    }
+    defineUnitMap();
   }
 
   public void tileFocusChangedAt(Position position) {
-    // TODO: Implementation pending
-    System.out.println( "Fake it: tileFocusChangedAt "+position );
+    //System.out.println( "Fake it: tileFocusChangedAt "+position );
+    Unit unit = game.getUnitAt(position);
+    City city = game.getCityAt(position);
+
+    if (unit != null)
+    {
+        if(unit.getOwner() == Player.RED)
+        {
+            unitShieldIcon.set(GfxConstants.RED_SHIELD, new Point(GfxConstants.UNIT_SHIELD_X, GfxConstants.UNIT_SHIELD_Y));
+        }
+        else
+        {
+            unitShieldIcon.set(GfxConstants.BLUE_SHIELD, new Point(GfxConstants.UNIT_SHIELD_X, GfxConstants.UNIT_SHIELD_Y));
+        }
+        moveText.setText(Integer.toString(unit.getMoveCount()));
+    }
+    if(city != null)
+    {
+        if(city.getOwner() == Player.RED)
+        {
+            cityShieldIcon.set(GfxConstants.RED_SHIELD, new Point(GfxConstants.CITY_SHIELD_X, GfxConstants.CITY_SHIELD_Y));
+        }
+        else
+        {
+            cityShieldIcon.set(GfxConstants.BLUE_SHIELD, new Point(GfxConstants.CITY_SHIELD_X, GfxConstants.CITY_SHIELD_Y));
+        }
+        productionIcon.set(city.getProduction(), new Point(GfxConstants.CITY_PRODUCTION_X, GfxConstants.CITY_PRODUCTION_Y));
+        workforceIcon.set(city.getWorkforceFocus(), new Point(GfxConstants.WORKFORCEFOCUS_X, GfxConstants.WORKFORCEFOCUS_Y));
+    }
   }
 
   @Override
@@ -182,8 +277,10 @@ public class CivDrawing
     // entire Drawing.
     defineUnitMap();
     defineIcons();
-    // TODO: Cities pending
+
+    defineCityMap();
   }
+
 
   @Override
   public void addToSelection(Figure arg0) {

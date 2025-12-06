@@ -41,8 +41,15 @@ public class StubGame2 implements Game {
   private Position pos_legion_blue;
   private Position pos_settler_red;
   private Position pos_ufo_red;
+  private Position pos_red_city;
+  private Position pos_blue_city;
 
   private Unit red_archer;
+
+  private City red_city;
+  private City blue_city;
+
+  private int age = -4000;
 
   public Unit getUnitAt(Position p) {
     if ( p.equals(pos_archer_red) ) {
@@ -80,7 +87,11 @@ public class StubGame2 implements Game {
               Player.BLUE : 
               Player.RED );
     // no age increments
-    gameObserver.turnEnds(inTurn, -4000);
+    if (getPlayerInTurn()==Player.RED)
+    {
+        age+=100;
+    }
+    gameObserver.turnEnds(inTurn, getAge() );
   }
   public Player getPlayerInTurn() { return inTurn; }
   
@@ -101,7 +112,13 @@ public class StubGame2 implements Game {
     pos_ufo_red = new Position( 6, 4);
 
     // the only one I need to store for this stub
-    red_archer = new StubUnit( GameConstants.ARCHER, Player.RED );   
+    red_archer = new StubUnit( GameConstants.ARCHER, Player.RED );
+
+    pos_red_city = new Position(7,7);
+    pos_blue_city = new Position(4,1);
+
+      red_city = new StubCity(Player.RED, 10);
+      blue_city = new StubCity(Player.BLUE, 50);
 
     inTurn = Player.RED;
   }
@@ -126,17 +143,24 @@ public class StubGame2 implements Game {
   }
 
   // TODO: Add more stub behaviour to test MiniDraw updating
-  public City getCityAt( Position p ) { return null; }
+  public City getCityAt( Position p ) {
+    if(p.equals(pos_red_city))
+        return red_city;
+    else if (p.equals(pos_blue_city))
+        return blue_city;
+    else
+        return null;
+  }
   public Player getWinner() { return null; }
-  public int getAge() { return 0; }  
+  public int getAge() { return age; }
   public void changeWorkForceFocusInCityAt( Position p, String balance ) {}
   public void changeProductionInCityAt( Position p, String unitType ) {}
   public void performUnitActionAt( Position p ) {}  
 
   public void setTileFocus(Position position) {
-    // TODO: setTileFocus implementation pending.
     System.out.println("-- StubGame2 / setTileFocus called.");
-    System.out.println(" *** IMPLEMENTATION PENDING ***");
+    //System.out.println(" *** IMPLEMENTATION PENDING ***");
+    gameObserver.tileFocusChangedAt(position);
   }
 
 }
@@ -153,4 +177,43 @@ class StubUnit implements  Unit {
   public int getMoveCount() { return 1; }
   public int getDefensiveStrength() { return 0; }
   public int getAttackingStrength() { return 0; }
+}
+
+class StubCity implements  City {
+    private Player owner;
+    private int size = 1;
+    private int treasury;
+    private String production = GameConstants.ARCHER;
+    private String workforce = GameConstants.foodFocus;
+
+    public StubCity(Player owner, int treasury)
+    {
+        this.owner = owner;
+        this.treasury = treasury;
+    }
+
+    @Override
+    public Player getOwner() {
+        return owner;
+    }
+
+    @Override
+    public int getSize() {
+        return size;
+    }
+
+    @Override
+    public int getTreasury() {
+        return treasury;
+    }
+
+    @Override
+    public String getProduction() {
+        return production;
+    }
+
+    @Override
+    public String getWorkforceFocus() {
+        return workforce;
+    }
 }
