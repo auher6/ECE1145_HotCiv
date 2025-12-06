@@ -2,8 +2,11 @@ package hotciv.visual;
 
 import hotciv.framework.Game;
 import hotciv.stub.StubGame2;
+import hotciv.view.GfxConstants;
 import minidraw.framework.*;
 import minidraw.standard.*;
+
+import java.awt.event.MouseEvent;
 
 /** Template code for exercise FRS 36.42.
 
@@ -33,6 +36,30 @@ public class ShowEndOfTurn {
     editor.showStatus("Click to shield to see Game's endOfTurn method being called.");
 
     // TODO: Replace the setting of the tool with your EndOfTurnTool implementation.
-    editor.setTool( new NullTool() );
+    editor.setTool( new EndOfTurnTool(editor, game) );
+  }
+  static class EndOfTurnTool extends NullTool
+  {
+        DrawingEditor drawingEditor;
+        Game game;
+
+        public EndOfTurnTool(DrawingEditor de, Game g)
+        {
+            drawingEditor = de;
+            game = g;
+        }
+
+      @Override
+      public void mouseDown(MouseEvent e, int x, int y) {
+            Drawing model = drawingEditor.drawing();
+            model.lock();
+            Figure draggedFigure = model.findFigure(e.getX(), e.getY());
+            if(draggedFigure.displayBox().contains(GfxConstants.TURN_SHIELD_X, GfxConstants.TURN_SHIELD_Y))
+            {
+                super.mouseDown(e, x, y);
+                game.endOfTurn();
+                drawingEditor.showStatus("Turn ended");
+            }
+      }
   }
 }

@@ -33,6 +33,17 @@ public class ShowMove {
     editor.showStatus("Move units to see Game's moveUnit method being called.");
 
     // TODO: Replace the setting of the tool with your UnitMoveTool implementation.
-    editor.setTool( new SelectionTool(editor) );
+    editor.setTool( new MoveTool(editor, game) );
+  }
+  static class MoveTool extends NullTool
+  {
+    DrawingEditor drawingEditor;
+    Game game;
+
+    public MoveTool(DrawingEditor de, Game g)
+    {
+        drawingEditor = de;
+        game = g;
+    }
   }
 }

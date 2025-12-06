@@ -33,6 +33,17 @@ public class ShowAction {
     editor.showStatus("Shift-Click on unit to see Game's performAction method being called.");
 
     // TODO: Replace the setting of the tool with your ActionTool implementation.
-    editor.setTool( new NullTool() );
+    editor.setTool( new ShowActionTool(editor, game) );
+  }
+  static class ShowActionTool extends NullTool
+  {
+        DrawingEditor drawingEditor;
+        Game game;
+
+        public ShowActionTool(DrawingEditor de, Game g)
+        {
+            drawingEditor = de;
+            game = g;
+        }
   }
 }
